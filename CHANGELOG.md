@@ -1,5 +1,17 @@
 # Endringslogg – Vinyl Vault
 
+## 1.17.0 – 2026-12-03
+- Fem skinn, valgt under **Mer → 🎨 Utseende**. Valget huskes på enheten (også for de som bare ser på samlingen).
+  1. **Mørk** – slik appen har sett ut til nå (uendret).
+  2. **Vinyl** – svart, en stor plate med riller og rød/kremhvit etikett som roterer sakte i hjørnet, serif-overskrifter (DM Serif Display).
+  3. **Lys** – papir og plateomslag i varme, lyse farger. Godt i dagslys.
+  4. **Neon** – 80-talls synthwave: lilla himmel, stripet solnedgang, bevegelig rutenett, rosa og cyan neon, Orbitron-overskrifter.
+  5. **Rainbow** – tulletemaet fra PLC SignalScope: pastell regnbuebakgrunn, Comic Sans, regnbuefarget overskrift og fremdriftslinjer, menyknapper i hver sin regnbuefarge, svevende enhjørninger, regnbuer, hjerter og stjerner.
+- Diagrammene på oversikten og fremdriftsringen følger fargene i skinnet.
+- Skrifttypene for Vinyl, Neon og Rainbow hentes bare når skinnet er valgt.
+- Bevegelse i bakgrunnen stoppes når enheten er satt til redusert bevegelse.
+- Faste farger i stilarket er samlet i variabler, så nye skinn er enkle å legge til.
+
 ## 1.16.0 – 2026-11-24
 - Eget coverbilde: «📷 Eget cover» på albumsiden (bare i redigeringsmodus). Velg et bilde fra mobilen (kamera eller galleri) eller PC-en.
   - Forhåndsvisning med «↻ Roter». Bildet beskjæres til et kvadrat i midten og skaleres til 500 px og 250 px (JPEG).
