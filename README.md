@@ -1,4 +1,4 @@
-# Vinyl Vault v1.17.0
+# Vinyl Vault v1.18.0
 Oversikt over vinylsamlingen: hvilke plater du eier, hvilke du mangler og hvor komplett samlingen er per artist.
 
 Åpne: https://kilemann.github.io/Vinyl-Vault.io/
@@ -21,3 +21,7 @@ Oversikt over vinylsamlingen: hvilke plater du eier, hvilke du mangler og hvor k
 - Appen viser cover fra `covers/` når de finnes, ellers fra nettet. Hver enhet husker bildene (`sw.js`), så de vises straks neste gang.
 
 Endringer: se [CHANGELOG.md](CHANGELOG.md).
+
+## Tester
+`npm test` (eller `python3 tests/run.py`) kjører appen i Chromium med falske svar fra GitHub, MusicBrainz og Wikidata, og sjekker alle sider, skinn, skjemaer, «Har jeg denne?», «Mangler info» og lagring. Testen rører aldri `collection.json`.
+Krever `pip install playwright` og `python -m playwright install chromium`. Kjøres også av GitHub Actions (`.github/workflows/test.yml`) ved hver endring i koden.

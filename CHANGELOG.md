@@ -1,5 +1,17 @@
 # Endringslogg – Vinyl Vault
 
+## 1.18.0 – 2026-12-13
+- **📷 Har jeg denne?** (knapp på oversikten og under Mer): skann strekkoden bak på en plate, eller skriv inn tallene.
+  - Svarer om du eier platen, om den står på ønskelisten, eller om den er ny. Viser utgaven (format, land, år, plateselskap, katalognummer) fra MusicBrainz.
+  - Ny plate kan legges til som eid eller på ønskelisten, under riktig artist (eller ny artist, eller en mappe). År, sjanger, cover, trackliste, spilletid og sider hentes med en gang.
+  - Plate på ønskelisten: «✅ Merk som kjøpt».
+  - Strekkoden lagres på platen, så neste skanning svarer uten nett.
+  - Kameraet virker i nettlesere med BarcodeDetector (Chrome på Android). Ellers skriver du inn tallene. Kameraet slås av når du forlater siden.
+- **Varsel om dobbel plate:** når du lagrer en plate med samme artist og tittel som en du har fra før (store/små bokstaver, mellomrom og tegn teller ikke), får du beskjed og må trykke «Lagre likevel».
+- **🧩 Mangler info** (under Mer): hvilke plater som mangler MusicBrainz-kobling, cover, år, sjanger, trackliste, spilletid, A/B-sider, og for eide plater kjøpspris, kjøpsdato og tilstand. Med antall, tips om hvordan det fylles ut, ✏️ for å redigere rett fra lista og knapp for å hente spilletid og sider for alle.
+- Rettet: lukket eller lastet du appen på nytt rett etter en endring, kunne den neste gang spørre om «Ulagrede endringer» selv om endringen var lagret. Nå sjekker den om GitHub har det samme innholdet.
+- Automatisk test i repoet (`tests/run.py`, `npm test`) og GitHub Actions-jobb som kjører den ved endringer i koden.
+
 ## 1.17.0 – 2026-12-03
 - Fem skinn, valgt under **Mer → 🎨 Utseende**. Valget huskes på enheten (også for de som bare ser på samlingen).
   1. **Mørk** – slik appen har sett ut til nå (uendret).

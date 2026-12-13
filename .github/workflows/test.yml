@@ -1,0 +1,28 @@
+# Vinyl Vault – kjører den automatiske testen (tests/run.py) ved endringer i koden.
+# Ikke ved lagring av samlingen eller nye cover (de skjer ofte og endrer ingen kode).
+name: Test
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["collection.json", "covers/**", "mycovers/**", "vendor/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Installer Playwright og Chromium
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Kjør testen
+        run: python tests/run.py

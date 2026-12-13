@@ -1,6 +1,9 @@
 {
   "name": "vinyl-vault",
-  "version": "1.17.0",
+  "version": "1.18.0",
   "private": true,
-  "description": "Vinyl Vault – oversikt over vinylsamlingen. Én HTML-fil, samlingen i collection.json i repoet."
+  "description": "Vinyl Vault – oversikt over vinylsamlingen. Én HTML-fil, samlingen i collection.json i repoet.",
+  "scripts": {
+    "test": "python3 tests/run.py"
+  }
 }

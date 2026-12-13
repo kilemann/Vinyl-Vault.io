@@ -17,7 +17,8 @@ Nettside: https://kilemann.github.io/Vinyl-Vault.io/
 - `sw.js` og `scripts/fetch-covers.mjs` nevner versjonen i kommentar/User-Agent
 
 ## Tester
-Ingen automatiske tester ennå. Sjekk i nettleser (mobil og PC) før push.
+`npm test` (= `python3 tests/run.py`, Python + Playwright/Chromium). Kjører appen med falsk GitHub/MusicBrainz/Wikidata og rører aldri `collection.json`. Kjøres før hver push, og av GitHub Actions (`test.yml`) ved endringer i koden. Ny funksjon → legg til sjekker i `tests/run.py`.
+Innholdspolicyen stopper `eval`, så bruk `wait_js()` i testen, ikke Playwrights `wait_for_function`.
 
 ## Viktig
 - Samlingen ligger i `collection.json` og skrives av appen via GitHub API (én commit per lagring). Coverbilder i `covers/` hentes av en robot (`.github/workflows/covers.yml`). Ikke endre disse for hånd, og hent alltid siste `main` før push.
