@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
 <style>
-/* Vinyl Vault v1.18.0 – se CHANGELOG.md */
+/* Vinyl Vault v1.18.1 – se CHANGELOG.md */
 :root{
   --bg:#0b0d12; --bg2:#12151d;
   --glass:rgba(255,255,255,.055); --glass2:rgba(255,255,255,.09); --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.18);
@@ -557,11 +557,11 @@ html[data-skin="rainbow"] .glass{backdrop-filter:blur(10px);-webkit-backdrop-fil
 <script>
 "use strict";
 /* =====================================================================
-   Vinyl Vault v1.18.0
+   Vinyl Vault v1.18.1
    Én fil, ingen egen server. Samlingen ligger i collection.json i GitHub-repoet:
    alle kan lese den, men bare den som har en GitHub-nøkkel med skrivetilgang kan endre den.
    ===================================================================== */
-const APP_VERSION = "1.18.0";
+const APP_VERSION = "1.18.1";
 const STORE_KEY = "vinylVault.data.v1";      // v1.0.0: samlingen lå bare her (flyttes til GitHub ved opplåsing)
 const BACKUP_KEY = "vinylVault.backup.v1";
 const CACHE_KEY = "vinylVault.cache.v2";      // siste kjente samling, vises straks ved oppstart
@@ -1978,7 +1978,7 @@ function viewMore(){
     ${it("#/onsker", "⭐", "Ønskeliste", `${w} album`)}
     ${it("#/favoritter", "❤️", "Favorittalbum", `${f} album`)}
     ${it("#/skann", "📷", "Har jeg denne?", "Skann strekkoden på en plate")}
-    ${it("#/info", "🧩", "Mangler info", (n => n ? `${n} plater mangler noe` : "Alle plater har all info")(db.albums.filter(a => infoGaps(a).length).length))}
+    ${it("#/info", "🧩", "Mangler info", (n => n ? `${n} av platene du eier mangler noe` : "Alle platene du eier har all info")(db.albums.filter(a => infoGaps(a).length).length))}
     ${it("#/data", "💾", "Data og backup", "Eksport, import, backup og gjenoppretting")}
     <a class="mitem glass" href="#/" style="pointer-events:none"><div class="ic">💰</div><div><b>Samlingsverdi</b><span>${nok(t.value)} for ${t.own} eide plater</span></div></a>
   </div>
@@ -2351,8 +2351,8 @@ function fetchInfoAllFlow(folderId){
 }
 
 /* spilletid og sider for alle plater som mangler det */
-function fetchLenAllFlow(){
-  const todo = db.albums.filter(x => x.rgid && !x.trackLen.length);
+function fetchLenAllFlow(ownedOnly){
+  const todo = db.albums.filter(x => x.rgid && !x.trackLen.length && (!ownedOnly || x.owned));
   if (!todo.length || !canEdit()) return;
   let cancelled = false;
   openModal(`<h2>🎵 Spilletid og sider</h2><div id="mbBody">
@@ -2762,10 +2762,9 @@ function bindScan(R, code, hits){
 }
 
 /* =====================================================================
-   MANGLER INFO – hvilke plater som ikke har all info
+   MANGLER INFO – hvilke av platene du eier som ikke har all info (ønskeliste og manglende plater tas ikke med)
    ===================================================================== */
 const INFO_CHECKS = [
-  { k: "mb",    t: "Ikke koblet til MusicBrainz", h: "Trykk «🔎 Hent info» på platen. Da hentes år, sjanger, cover og trackliste.", f: a => !a.rgid },
   { k: "cover", t: "Mangler cover",               h: "Ikke funnet på nettet. Bruk «📷 Eget cover» på platen.", f: a => {
       if (MYCOVER_RE.test(a.cover)) return false;
       if (!a.cover) return true;
@@ -2778,28 +2777,25 @@ const INFO_CHECKS = [
   { k: "lenp",  t: "Spilletid bare på noen spor", h: "Rediger tracklisten og skriv inn tiden (3:45) bak sporene som mangler.", f: a => a.trackLen.some(Boolean) && !a.trackLen.every(Boolean) },
   { k: "side",  t: "Mangler A/B-sider",           h: "«Hent spilletid og sider», eller skriv «Side A» og «Side B» i tracklisten.", f: a => a.tracks.length > 0 && !a.trackSide.some(Boolean) },
   { k: "sidep", t: "Sider bare på noen spor",     h: "Rediger tracklisten og sett «Side A/B» foran sporene.", f: a => a.trackSide.some(Boolean) && !a.trackSide.every(Boolean) },
-  { k: "price", t: "Eid plate uten kjøpspris",    h: "Rediger platen og fyll inn pris.", f: a => a.owned && a.price == null },
-  { k: "date",  t: "Eid plate uten kjøpsdato",    h: "Rediger platen og fyll inn dato.", f: a => a.owned && !a.purchaseDate },
-  { k: "cond",  t: "Eid plate uten tilstand",     h: "Rediger platen og velg tilstand.", f: a => a.owned && !a.condition },
+  { k: "price", t: "Mangler kjøpspris",           h: "Rediger platen og fyll inn pris.", f: a => a.price == null },
+  { k: "date",  t: "Mangler kjøpsdato",           h: "Rediger platen og fyll inn dato.", f: a => !a.purchaseDate },
+  { k: "cond",  t: "Mangler tilstand",            h: "Rediger platen og velg tilstand.", f: a => !a.condition },
 ];
-const infoGaps = a => INFO_CHECKS.filter(c => c.f(a));
+const infoGaps = a => a.owned ? INFO_CHECKS.filter(c => c.f(a)) : [];
+const ownedAlbums = () => db.albums.filter(a => a.owned);
 function viewInfo(){
-  const all = db.albums.slice().sort(byArtistYear), bad = all.filter(a => infoGaps(a).length), done = all.length - bad.length;
+  const all = ownedAlbums().sort(byArtistYear), bad = all.filter(a => infoGaps(a).length), done = all.length - bad.length;
   const pct = all.length ? Math.round(done / all.length * 100) : 100;
-  const arts = db.artists.filter(a => !a.mbid);
-  const lenTodo = db.albums.filter(x => x.rgid && !x.trackLen.length).length;
+  const lenTodo = all.filter(x => x.rgid && !x.trackLen.length).length;
   const sec = INFO_CHECKS.map(c => ({ c, l: all.filter(c.f) })).filter(x => x.l.length);
   return `<a class="crumb" href="#/mer">${IC.back}Mer</a>
-  <div class="head"><div><h1>🧩 Mangler info</h1><p class="sub">${done} av ${all.length} plater har all info</p></div></div>
+  <div class="head"><div><h1>🧩 Mangler info</h1><p class="sub">${done} av ${all.length} plater du eier har all info</p></div></div>
   <div class="stat glass hl" style="margin-bottom:14px"><div class="k">Fylt ut</div><div class="v">${pct} %</div>${progress(pct)}</div>
-  ${lenTodo ? `<div class="btns edit-only" style="margin-bottom:10px"><button class="btn" data-act="fetchLenAll">🎵 Hent spilletid og sider for ${lenTodo} plater</button></div>` : ""}
-  ${!sec.length && !arts.length ? emptyBox("Alle plater har all info. 🎉") : ""}
-  ${arts.length ? `<details class="panel glass gap"><summary><b>Artister uten MusicBrainz-kobling</b><span class="nbadge">${arts.length}</span></summary>
-    <p class="muted hint2">Åpne artisten og trykk «🔎 Hent album» for å koble den.</p>
-    ${arts.map(a => `<a class="row" href="#/artist/${a.id}"><div class="rt"><b>${esc(a.name)}</b></div></a>`).join("")}</details>` : ""}
+  ${lenTodo ? `<div class="btns edit-only" style="margin-bottom:10px"><button class="btn" data-act="fetchLenAll" data-id="eier">🎵 Hent spilletid og sider for ${lenTodo} plater</button></div>` : ""}
+  ${!sec.length ? emptyBox(all.length ? "Alle platene du eier har all info. 🎉" : "Du har ingen plater merket som eid ennå.") : ""}
   ${sec.map(({ c, l }) => `<details class="panel glass gap" data-k="${c.k}"><summary><b>${c.t}</b><span class="nbadge">${l.length}</span></summary>
     <p class="muted hint2">${c.h}</p>
-    ${l.map(a => thumbRow(a, a.owned ? "Eier" : a.wishlist ? "Ønske" : "", `<button class="rowbtn edit-only" data-act="editAlbum" data-id="${a.id}" aria-label="Rediger ${esc(a.title)}" title="Rediger">✏️</button>`)).join("")}</details>`).join("")}`;
+    ${l.map(a => thumbRow(a, "", `<button class="rowbtn edit-only" data-act="editAlbum" data-id="${a.id}" aria-label="Rediger ${esc(a.title)}" title="Rediger">✏️</button>`)).join("")}</details>`).join("")}`;
 }
 after.info = () => {
   const open = ui.info || (ui.info = new Set());
@@ -2840,7 +2836,7 @@ document.addEventListener("click", async e => {
   if (act === "coverAlbum") coverFlow(id);
   if (act === "fetchInfo") fetchInfoFlow(id);
   if (act === "fetchInfoAll") fetchInfoAllFlow(id);
-  if (act === "fetchLenAll") fetchLenAllFlow();
+  if (act === "fetchLenAll") fetchLenAllFlow(id === "eier");
   if (act === "delFolder"){
     const f = folder(id); if (!f) return; const gone = folderAlbums(id), n = gone.length;
     if (await confirmBox("Slette mappen?", n ? `«${f.name}» og alle ${n} plater i den slettes, med tracklister, notater og kjøpsinfo. Vil du beholde platene, flytt dem ut først.` : `Den tomme mappen «${f.name}» slettes.`)){
@@ -2958,10 +2954,10 @@ function openInfo(){
     <h3>Info fra nettet</h3>
     <p>Album, cover og tracklister hentes fra MusicBrainz og Cover Art Archive. Coverbildene lagres i repoet og på enheten, så de vises raskt neste gang. Mangler et cover, kan du laste opp et eget bilde med «📷 Eget cover» på albumsiden.</p>
     <p>«📷 Har jeg denne?» (på oversikten og under Mer): skann strekkoden på en plate i butikken. Appen sier om du eier den, om den står på ønskelisten, og kan legge den til. Kamera virker i Chrome på Android; ellers skriver du inn tallene.</p>
-    <p>«🧩 Mangler info» under Mer viser hvilke plater som mangler cover, trackliste, spilletid, sider, pris, dato eller tilstand.</p>
+    <p>«🧩 Mangler info» under Mer viser hvilke av platene du eier som mangler cover, trackliste, spilletid, sider, pris, dato eller tilstand.</p>
     <p>Under Mer → Utseende velger du skinn: Mørk, Vinyl, Lys, Neon eller Rainbow. Valget huskes på enheten.</p>
     <h3>Versjoner</h3>
-    <div class="vlog"><b>v1.18.0</b><span>«Har jeg denne?» med strekkode, varsel om dobbel plate og oversikt over plater som mangler info.</span><b>v1.17.0</b><span>Fem skinn: Mørk, Vinyl, Lys, Neon og Rainbow. Velg under Mer → Utseende.</span><b>v1.16.0</b><span>Eget coverbilde: last opp et bilde fra mobil eller PC med «📷 Eget cover» på albumsiden.</span><b>v1.15.1</b><span>Rettet diagramfeil på oversikten. Samlingen kan nå bli større enn 1 MB.</span><b>v1.15.0</b><span>Wikipedia-lenke til artisten på artistsiden.</span><b>v1.14.0</b><span>Wikipedia-lenken åpner engelsk artikkel, ellers norsk, direkte.</span><b>v1.13.0</b><span>Wikipedia-lenke under tracklisten i stedet for Google-søk.</span><b>v1.12.0</b><span>Navn, versjon og info-knapp øverst til venstre, som i de andre appene.</span><b>v1.11.1</b><span>Rettinger: tekst du skriver forsvinner ikke ved oppdatering, bedre valg av vinylutgave, innholdspolicy.</span><b>v1.11.0</b><span>Ny layout på albumsiden for PC og nettbrett.</span><b>v1.10.0</b><span>Singler fra albumet vises på albumsiden.</span><b>v1.9.0</b><span>«Hent info» oppdaterer tittel, år, sjanger, cover og trackliste.</span><b>v1.8.0</b><span>Mapper: artister med flere plater samles i en stabel.</span><b>v1.7.0</b><span>Artister vises før mappene.</span><b>v1.6.0</b><span>Statistikk bare for artister med minst 2 plater.</span><b>v1.5.0</b><span>Lagrer til GitHub 1 minutt etter siste endring.</span><b>v1.4.0</b><span>Coverbilder lagres i repoet.</span><b>v1.3.0</b><span>Mindre cover i rutenett og lister.</span><b>v1.2.0</b><span>Henter album automatisk fra MusicBrainz for nye artister.</span><b>v1.1.0</b><span>Samlingen ligger i GitHub, lik for alle.</span><b>v1.0.0</b><span>Første versjon.</span></div></div>`);
+    <div class="vlog"><b>v1.18.1</b><span>«Mangler info» gjelder bare plater du eier, uten MusicBrainz-kobling som punkt.</span><b>v1.18.0</b><span>«Har jeg denne?» med strekkode, varsel om dobbel plate og oversikt over plater som mangler info.</span><b>v1.17.0</b><span>Fem skinn: Mørk, Vinyl, Lys, Neon og Rainbow. Velg under Mer → Utseende.</span><b>v1.16.0</b><span>Eget coverbilde: last opp et bilde fra mobil eller PC med «📷 Eget cover» på albumsiden.</span><b>v1.15.1</b><span>Rettet diagramfeil på oversikten. Samlingen kan nå bli større enn 1 MB.</span><b>v1.15.0</b><span>Wikipedia-lenke til artisten på artistsiden.</span><b>v1.14.0</b><span>Wikipedia-lenken åpner engelsk artikkel, ellers norsk, direkte.</span><b>v1.13.0</b><span>Wikipedia-lenke under tracklisten i stedet for Google-søk.</span><b>v1.12.0</b><span>Navn, versjon og info-knapp øverst til venstre, som i de andre appene.</span><b>v1.11.1</b><span>Rettinger: tekst du skriver forsvinner ikke ved oppdatering, bedre valg av vinylutgave, innholdspolicy.</span><b>v1.11.0</b><span>Ny layout på albumsiden for PC og nettbrett.</span><b>v1.10.0</b><span>Singler fra albumet vises på albumsiden.</span><b>v1.9.0</b><span>«Hent info» oppdaterer tittel, år, sjanger, cover og trackliste.</span><b>v1.8.0</b><span>Mapper: artister med flere plater samles i en stabel.</span><b>v1.7.0</b><span>Artister vises før mappene.</span><b>v1.6.0</b><span>Statistikk bare for artister med minst 2 plater.</span><b>v1.5.0</b><span>Lagrer til GitHub 1 minutt etter siste endring.</span><b>v1.4.0</b><span>Coverbilder lagres i repoet.</span><b>v1.3.0</b><span>Mindre cover i rutenett og lister.</span><b>v1.2.0</b><span>Henter album automatisk fra MusicBrainz for nye artister.</span><b>v1.1.0</b><span>Samlingen ligger i GitHub, lik for alle.</span><b>v1.0.0</b><span>Første versjon.</span></div></div>`);
 }
 document.addEventListener("click", e => {
   const sk = e.target.closest("button[data-skin]");

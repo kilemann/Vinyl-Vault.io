@@ -1,5 +1,10 @@
 # Endringslogg – Vinyl Vault
 
+## 1.18.1 – 2026-12-13
+- «🧩 Mangler info» gjelder nå bare plater du eier. Plater på ønskelisten og plater du mangler er ikke med, og telles ikke i prosenten.
+- «Hent spilletid og sider» på den siden henter bare for plater du eier.
+- «Ikke koblet til MusicBrainz» og «Artister uten MusicBrainz-kobling» er tatt ut av «Mangler info».
+
 ## 1.18.0 – 2026-12-13
 - **📷 Har jeg denne?** (knapp på oversikten og under Mer): skann strekkoden bak på en plate, eller skriv inn tallene.
   - Svarer om du eier platen, om den står på ønskelisten, eller om den er ny. Viser utgaven (format, land, år, plateselskap, katalognummer) fra MusicBrainz.
