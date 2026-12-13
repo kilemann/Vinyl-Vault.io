@@ -1,7 +1,7 @@
 {
   "app": "Vinyl Vault",
   "appVersion": "1.18.1",
-  "updated": "2026-12-13T19:32:54.903Z",
+  "updated": "2026-12-13T19:36:39.958Z",
   "version": 1,
   "artists": [
     {
@@ -4949,7 +4949,16 @@
         330,
         590
       ],
-      "trackSide": [],
+      "trackSide": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "B",
+        "B",
+        "B",
+        "B"
+      ],
       "owned": true,
       "favorite": false,
       "wishlist": false,
