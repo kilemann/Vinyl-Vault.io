@@ -1,7 +1,7 @@
 {
   "app": "Vinyl Vault",
-  "appVersion": "1.18.0",
-  "updated": "2026-12-13T17:34:29.997Z",
+  "appVersion": "1.18.1",
+  "updated": "2026-12-13T17:51:40.778Z",
   "version": 1,
   "artists": [
     {
@@ -7237,7 +7237,7 @@
         "Viva La Fantasy"
       ],
       "trackLen": [
-        null,
+        223,
         282,
         209,
         371,
