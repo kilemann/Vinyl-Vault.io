@@ -1,7 +1,7 @@
 {
   "app": "Vinyl Vault",
   "appVersion": "1.18.1",
-  "updated": "2026-12-13T17:53:14.997Z",
+  "updated": "2026-12-13T19:30:30.427Z",
   "version": 1,
   "artists": [
     {
@@ -9649,7 +9649,7 @@
       "artistId": "",
       "title": "Forklædt som voksen",
       "year": 1986,
-      "genre": "",
+      "genre": "Folkesang",
       "cover": "https://coverartarchive.org/release-group/1714d8ac-6d18-352e-a905-7774d1c49c1a/front-500",
       "tracks": [
         "Vi er dem",
@@ -9721,7 +9721,7 @@
       "artistId": "",
       "title": "Broken Home",
       "year": 1980,
-      "genre": "",
+      "genre": "Pop",
       "cover": "https://coverartarchive.org/release-group/dadda20e-1b62-44c6-a5e5-244fd72f8508/front-500",
       "tracks": [
         "Stop Looking At Me",
@@ -10273,7 +10273,7 @@
       "artistId": "",
       "title": "Up front",
       "year": 1981,
-      "genre": "",
+      "genre": "Pop",
       "cover": "https://coverartarchive.org/release-group/04bdecbc-f9bd-4614-99f4-71d5822eff2f/front-500",
       "tracks": [
         "Back on the road again",
@@ -11173,7 +11173,7 @@
       "artistId": "",
       "title": "Livet er for kjipt",
       "year": 1981,
-      "genre": "",
+      "genre": "Rock",
       "cover": "mycovers/2196b8a9-e845-461e-b704-6803d9c6eb99-mwv6rxq6.jpg",
       "tracks": [
         "Barnets mor",
@@ -11379,7 +11379,7 @@
       "artistId": "",
       "title": "No kiddin'",
       "year": 2004,
-      "genre": "",
+      "genre": "Rock",
       "cover": "https://coverartarchive.org/release-group/d6a91ad3-5c7f-4f6c-acc8-9131d67031aa/front-500",
       "tracks": [
         "Luisa",
@@ -12632,7 +12632,7 @@
       "artistId": "",
       "title": "Krigsman",
       "year": 1981,
-      "genre": "",
+      "genre": "Pop",
       "cover": "https://coverartarchive.org/release-group/adff6f8a-828f-4109-9521-4a92c884227e/front-500",
       "tracks": [
         "Ständig förändring",
@@ -12683,7 +12683,7 @@
       "artistId": "",
       "title": "Vi kan inte stoppas",
       "year": 1983,
-      "genre": "",
+      "genre": "Pop",
       "cover": "https://coverartarchive.org/release-group/8e438b76-bcf3-4dd2-b0e7-743d7422bfb2/front-500",
       "tracks": [
         "Vi Kan Inte Stoppas",
@@ -12740,7 +12740,7 @@
       "artistId": "",
       "title": "Jerusalem",
       "year": 1978,
-      "genre": "",
+      "genre": "Pop",
       "cover": "https://coverartarchive.org/release-group/6b513263-4dbe-42a1-94e6-495d7d746b61/front-500",
       "tracks": [
         "Tänk Om Jesus Har Rätt",
