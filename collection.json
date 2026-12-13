@@ -1,7 +1,7 @@
 {
   "app": "Vinyl Vault",
-  "appVersion": "1.16.0",
-  "updated": "2026-11-24T21:16:13.509Z",
+  "appVersion": "1.18.0",
+  "updated": "2026-12-13T17:28:57.828Z",
   "version": 1,
   "artists": [
     {
@@ -166,7 +166,8 @@
       "rgid": "0c9bc273-a9e9-3290-b423-c61b9f8d20bc",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "83ca12b9-ed62-4c21-b2f4-06d99ae2ed81",
@@ -219,7 +220,8 @@
       "rgid": "7e1ada24-6fb0-3b23-a671-9cdaf865c515",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "2f8f526e-9eed-4b5f-a8cb-260bfe146dad",
@@ -266,7 +268,8 @@
       "rgid": "5b0a15ce-8aa9-323b-8fb6-02b657756ba9",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "a89c504d-e893-495e-959f-4af7613a6e69",
@@ -307,7 +310,8 @@
       "rgid": "935dde7e-8390-39fa-8e0d-1350db96bc3f",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "0a24ed0c-6839-4b50-9e88-673199bb8f88",
@@ -360,7 +364,8 @@
       "rgid": "b02f651e-32a1-30ae-bc23-070b59170278",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "443b9316-7063-4e5b-8d53-c9b573805412",
@@ -422,7 +427,8 @@
       "rgid": "b286b831-931e-3680-97f1-aa18541f5cc2",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "db441ba8-b06b-4cbb-89eb-c71628c205c4",
@@ -463,7 +469,8 @@
       "rgid": "7486e67b-89f9-372b-8624-9cb11fd44773",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "115e1685-e700-4d09-835a-1bae90fe8c2f",
@@ -502,7 +509,8 @@
       "rgid": "99100318-0642-3138-9023-6e5d681a2b7e",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "b68d57fe-e8b6-48d5-953c-cdcbf7aa7be9",
@@ -546,7 +554,8 @@
       "rgid": "62d88709-b653-3c37-b7f1-52974ea05010",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "ff8d2fda-9dde-4b49-b0b2-8997d8722942",
@@ -589,7 +598,8 @@
       "rgid": "19f95cb8-6ffc-307f-a474-369103dd1b82",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "a727eb9e-4ee2-47b6-b326-c94acc723e05",
@@ -639,7 +649,8 @@
       "rgid": "35453797-1c54-383d-bbb1-4d12dfa5e74e",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "369d7aba-d315-46ef-86f0-df4b8de507d2",
@@ -689,7 +700,8 @@
       "rgid": "5d94cee4-0756-3fc0-9673-718dd6921a44",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "f7e482de-cc7b-472f-89de-341ba84ebdba",
@@ -742,7 +754,8 @@
       "rgid": "eb02333a-88dc-3f5e-851b-99c0dd7c97bc",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "4284d4b0-cbca-4f5f-9145-62e7a9358f51",
@@ -795,7 +808,8 @@
       "rgid": "ef753054-4db6-3a62-a86f-b1948a6d32fa",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "6914da8c-4cf5-4c5c-84ec-6cfc598ee3a2",
@@ -851,7 +865,8 @@
       "rgid": "265b3998-4596-3405-902b-86aa449f8f33",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "2c030cba-bede-447e-9ffc-9dfc90451fc6",
@@ -901,7 +916,8 @@
       "rgid": "8c9c245c-8cd0-368a-aa7f-af8a95780dfc",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "1c4b4921-1337-4064-924f-80ee71f561c0",
@@ -954,7 +970,8 @@
       "rgid": "f0c44ac2-6467-33f2-b5d9-80e6718083a2",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "b6cb48f8-fef9-4c5c-b10d-48bcd8b7dba7",
@@ -999,7 +1016,8 @@
       "rgid": "85b45baa-9854-39cf-b303-1799e700e62d",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "0e7d1f53-3e4c-44cc-8024-0b3de6233430",
@@ -1049,7 +1067,8 @@
       "rgid": "4786dbab-8b07-33a5-8ab5-a668ed915b8a",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "f6565a64-436a-41e8-b21f-9b37d6cf51d9",
@@ -1105,7 +1124,8 @@
       "rgid": "b1c57669-8bb9-3897-a8c6-3d2f291116b6",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "c11f2846-fba7-422f-9745-2999307466de",
@@ -1161,7 +1181,8 @@
       "rgid": "d7271a6a-1cb7-3a13-9d12-077f14e77e08",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "62827b57-5b9a-4736-a390-d51264627ff8",
@@ -1206,7 +1227,8 @@
       "rgid": "2e08c703-922c-32e5-adec-1d7e9c4ce15f",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "67483fe0-52ce-47db-846e-765443986811",
@@ -1251,7 +1273,8 @@
       "rgid": "9c4eb4be-9a2c-3fd5-b02a-39ae37421d66",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "0af55654-b9f2-4a45-8268-186866acc707",
@@ -1296,7 +1319,8 @@
       "rgid": "b758605b-912c-387f-9adc-fbfc42ed3000",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "4c9f47c7-95d8-4931-864b-3af2026c2dc4",
@@ -1349,7 +1373,8 @@
       "rgid": "0f18ec88-aa87-38a9-8a65-f03d81763560",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "8446bcba-330c-46f8-b97a-a0acfb0851e6",
@@ -1402,7 +1427,8 @@
       "rgid": "33b4653d-006e-3cc1-8afb-386b15a6cd6e",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "2809c14d-1815-4e39-8bc6-deb564393144",
@@ -1458,7 +1484,8 @@
       "rgid": "53f80f76-f8af-3558-bfd5-e7221e055c75",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "17e81715-cb89-4b43-80ee-c13b57cb2655",
@@ -1499,7 +1526,8 @@
       "rgid": "2e61da88-39e9-3473-81d2-c964cb394952",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "68ace9ae-fa58-4840-bfac-49e9c73a3002",
@@ -1549,7 +1577,8 @@
       "rgid": "9b5006e5-b276-3a05-bcdd-8d986842320b",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "ad6efc6b-33a3-45c4-aaa4-c40e7059e0ac",
@@ -1620,7 +1649,8 @@
       "rgid": "116c9490-6af4-3827-8261-2d5b1f508fe7",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "d62b83e0-a793-4928-829c-70fae44a3f67",
@@ -1667,7 +1697,8 @@
       "rgid": "42f8acce-90fc-3471-a4cd-ace1ab816276",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "d5ef3330-ff83-4375-912c-e8af73ce1be3",
@@ -1714,7 +1745,8 @@
       "rgid": "2fbf4c3e-09e5-38f0-ae59-fbdc9ea16b87",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "2574eb06-dd69-410c-bc86-1fb3beff3caa",
@@ -1764,7 +1796,8 @@
       "rgid": "61de0438-6c34-363f-904e-b4d6267c79b9",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "f7d78958-950c-400e-b057-1f38e328bc34",
@@ -1921,7 +1954,8 @@
       "rgid": "50b00cbd-959d-4056-a5bb-9889eaa01d46",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "041204c8-2ba8-41cd-9c48-2c84205bbffc",
@@ -1956,7 +1990,8 @@
       "rgid": "",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "Marquee Band"
+      "artistText": "Marquee Band",
+      "barcode": ""
     },
     {
       "id": "ba39bda3-15a6-4d61-99ab-5bd250d4e983",
@@ -2018,7 +2053,8 @@
       "rgid": "265dda3d-802e-3e21-b133-34ac7e064146",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "1df83644-c4f7-4aa7-8691-5ee5b254452e",
@@ -2080,7 +2116,8 @@
       "rgid": "ccac79cd-3df4-3fd1-80bd-a328dc049664",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "1d58ccbd-1f5d-4f7e-8d45-1e167b552e84",
@@ -2136,7 +2173,8 @@
       "rgid": "51c70552-4906-3b27-b3f4-f64e764551d0",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "c95a73ef-2d36-4750-8181-dba3365bcc2a",
@@ -2204,7 +2242,8 @@
       "rgid": "f8d4b05b-e5dc-3c67-aed8-13cac163b06c",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "bc3fcff1-ea94-4171-87c6-bb23fba0012a",
@@ -2260,7 +2299,8 @@
       "rgid": "612a2c86-9e8f-385b-89a3-c22f00d9a44f",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "99ffc231-8283-4c02-b5e2-f5b3791ba91e",
@@ -2310,7 +2350,8 @@
       "rgid": "10510365-3d3a-3ec9-8ba1-e210432c8234",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "1c256fca-1875-4574-8aea-01713db69599",
@@ -2366,7 +2407,8 @@
       "rgid": "22b4b56c-47e0-31ea-9762-99ce3414fb20",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "9ec79ffb-d187-4396-afab-cc8e2aebffbb",
@@ -2415,7 +2457,8 @@
       "rgid": "c7ffbb18-ced8-3fb3-bc77-72fc0cc3f14b",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "62b5e94f-edd1-4793-9498-389a0b384fae",
@@ -2468,7 +2511,8 @@
       "rgid": "794390eb-7d85-3427-ac16-0973a8998133",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "2a599721-2a81-4311-8c1c-4117a1e9a1e3",
@@ -2527,7 +2571,8 @@
       "rgid": "a0d6e4c6-f7cd-3245-ac2d-aba871b9d353",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "fda45a9a-4da9-471c-b5f3-3c4e6b2dbbae",
@@ -2586,7 +2631,8 @@
       "rgid": "6b5d9bf1-f496-34b5-9488-7df2533d6208",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "2d108dcb-2746-43c7-b51a-7eaf318915b0",
@@ -2645,7 +2691,8 @@
       "rgid": "416bb5e5-c7d1-3977-8fd7-7c9daf6c2be6",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "b0a469a9-755d-46fc-92f1-1bbb0dfba105",
@@ -2731,7 +2778,8 @@
       "rgid": "22deeac8-6009-31ad-a069-26e85d246412",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "2083b454-f93f-42d4-8644-8dd56807ee22",
@@ -2793,7 +2841,8 @@
       "rgid": "a0e25b7f-30d4-3e87-b469-df315573bb16",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "b164ad46-9511-486e-b6ed-67d57289f62c",
@@ -2855,7 +2904,8 @@
       "rgid": "680b3cd8-426b-3112-bcf3-42cd66f75fa9",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "75ded509-2703-4788-b988-bf2cc47edfde",
@@ -2920,7 +2970,8 @@
       "rgid": "0088f94b-d9f5-37a0-a7ce-499319c6e8ee",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "a184a877-7a49-469a-9d60-37b40f8900c7",
@@ -2997,7 +3048,8 @@
       "rgid": "2bb97402-547b-4b0f-ad09-dfd74eb0b16b",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "0323b6ac-5c18-4063-9a07-050af241004c",
@@ -3040,7 +3092,8 @@
       "rgid": "a012a156-0ad1-480b-856f-8809cdf563dd",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "3cdb1247-5976-44f3-bba1-dd5933ef74d8",
@@ -3091,7 +3144,8 @@
       "rgid": "1941ab98-f1d0-3a61-b788-e49c5e42a69d",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "3e3ad3e9-d1c0-430e-a726-47035ab772aa",
@@ -3171,7 +3225,8 @@
       "rgid": "450b9699-fcc4-3c6f-9a91-9c4cf86d6522",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "384547b7-a69e-467f-896f-59d0718a30f8",
@@ -3240,7 +3295,8 @@
       "rgid": "5b3a26aa-592f-40d9-8e17-670a4c09c264",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "c464ef49-80e5-4051-8793-e1fedaceb807",
@@ -3293,7 +3349,8 @@
       "rgid": "bdb083d6-be5e-32b3-97df-3d899a8ff858",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "34ed9110-7ebf-4610-bc27-4f57b380e28e",
@@ -3340,7 +3397,8 @@
       "rgid": "3a2bbe30-d2c7-367b-9326-f0082adad661",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "3a6b66a1-3a07-4676-a2cc-c8eb7da8b2be",
@@ -3387,7 +3445,8 @@
       "rgid": "bacc3ccf-32aa-3103-b50c-4edaa35e6fb6",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "99191f2c-a52f-4c06-811d-feade665ea14",
@@ -3434,7 +3493,8 @@
       "rgid": "ebdb53c3-fbae-34b1-81cb-f825c9a56822",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "2d9d3567-1a1d-4759-8a09-29e6a47dd8df",
@@ -3481,7 +3541,8 @@
       "rgid": "b9547871-240a-3ca4-97d7-9f2dfffe471c",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "e57b7544-76e7-4ac0-b9e9-3370420dc7ff",
@@ -3528,7 +3589,8 @@
       "rgid": "d00243c5-adcf-3018-9aa7-1957d7a5a774",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "4db1ba7d-5407-4a78-b585-91bbabb719ce",
@@ -3575,7 +3637,8 @@
       "rgid": "edba2b6f-8f50-3bc9-b2ac-1df8bdb51daa",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "395b5b87-4721-45a1-9e67-1407b7561a32",
@@ -3625,7 +3688,8 @@
       "rgid": "e8459360-b0d1-331e-a1e7-9717c962d29f",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "ca1d52a2-1ab9-4f3b-9d7e-f459861d821a",
@@ -3678,7 +3742,8 @@
       "rgid": "95d17f98-dfe2-36c4-b950-fcdc1bdbc279",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "498e9a9e-a1e1-466a-ae9a-a9ff1c3cf9d6",
@@ -3731,7 +3796,8 @@
       "rgid": "d12f085d-7861-36cd-a2fb-55a18ddc6e56",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "5d5ba7b4-3dbc-4733-8764-5be04bc734ae",
@@ -3772,7 +3838,8 @@
       "rgid": "ef2cbff3-f65e-39c1-b366-5da7cd69616e",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "f159643a-4df8-4e7e-8326-140da806f7a9",
@@ -3822,7 +3889,8 @@
       "rgid": "41a276ce-ea2b-377c-9ad8-0ef0bfd1f5c2",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "fdf2e412-a8c2-400c-8d5d-a4f365c74967",
@@ -3845,7 +3913,8 @@
       "rgid": "d69e5ab6-a884-4c5b-9cbe-31f8b2d15411",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "07d633be-b8d8-4b06-b777-dab06b9307cb",
@@ -3901,7 +3970,8 @@
       "rgid": "3627b95b-c892-3c42-bbf6-d203ef6ffe6b",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "77dc9dfe-318b-49e2-956b-a9399581182e",
@@ -3954,7 +4024,8 @@
       "rgid": "f00f78f4-f04c-3e38-9797-892c047f3a0a",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "49899e86-03ce-4004-ac24-a61e30a6b071",
@@ -4010,7 +4081,8 @@
       "rgid": "4859ab03-71a1-3217-93ec-df15dca6e2e3",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "b8dd42d6-39d5-4682-9b6b-b74bba7f9b0a",
@@ -4075,7 +4147,8 @@
       "rgid": "ed6487db-873e-317b-9a72-6085b53ea966",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "720c26eb-5955-4385-924f-9caf1b5d6256",
@@ -4152,7 +4225,8 @@
       "rgid": "da7002bf-070c-46c3-9036-a5eeb87b1de8",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "753b3ead-fe77-40dd-b046-b8823fda78d4",
@@ -4229,7 +4303,8 @@
       "rgid": "0e48be49-f1e4-3368-adb2-361d366200d8",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "d9c0c161-8451-4d5c-aa0a-0a09f7937747",
@@ -4288,7 +4363,8 @@
       "rgid": "2e00dec6-8fd3-460c-85d3-400af2987476",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "abb03c00-b647-4795-a9e0-bbd70a317924",
@@ -4365,7 +4441,8 @@
       "rgid": "64e7e29a-9ed7-4e72-92d5-5ecea6aa6e7c",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "bfce86f3-c028-4d17-9e67-8f11db65776f",
@@ -4439,7 +4516,8 @@
       "rgid": "d71cda5b-2d0d-49b2-90c0-515b0fb31f06",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "998267ec-6b2d-4daa-b3ea-5dcf17c59960",
@@ -4516,7 +4594,8 @@
       "rgid": "d2d20ae5-7790-4fe9-858d-6c6e565d66a8",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "714ab932-a1cd-426b-9159-418c0effccff",
@@ -4573,7 +4652,8 @@
       "rgid": "bfdfc6df-9fc8-486e-a76c-66b1c7e13c35",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "d51cf26c-07ef-4e66-acfa-ada59bb43212",
@@ -4626,7 +4706,8 @@
       "rgid": "61fe7e06-0344-3197-bfc0-4d1fd57bce65",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "4e2be3c7-29e5-428d-bd92-ceab28fb54b3",
@@ -4682,7 +4763,8 @@
       "rgid": "b927b247-1666-360a-91ba-3c5fafaead14",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "11fdb2ff-f1c8-4795-898d-8bd438c468a1",
@@ -4732,7 +4814,8 @@
       "rgid": "012ced1a-45b5-3736-aaf8-35d6fad66fcc",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "dc4b7996-2fd3-43d5-b471-8ee3ccd6a272",
@@ -4785,7 +4868,8 @@
       "rgid": "1c9736e1-a608-3deb-aa2d-b60d21f6e2ab",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "8e0d5ce4-5984-4aa4-b4b5-815e8141a595",
@@ -4835,7 +4919,8 @@
       "rgid": "3056bf8e-c292-35da-b006-fb719d753211",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "5255dc09-e2b9-425a-8fcb-4505e8e52f69",
@@ -4876,7 +4961,8 @@
       "rgid": "d3178fcf-56f6-3188-b921-f57d98876434",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "90b5c1a6-82d0-4db7-b4e9-ee4d444741d7",
@@ -4929,7 +5015,8 @@
       "rgid": "67d10906-4afd-373f-813c-428e7388c87b",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "55cd7283-07dc-49ce-959a-83296c1fbea5",
@@ -4982,7 +5069,8 @@
       "rgid": "1bc8ecb3-008b-36bd-aa3b-3c9d7300fbb2",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "95e6be68-7375-4b6e-ab2f-0392ff83941b",
@@ -5038,7 +5126,8 @@
       "rgid": "ed5bfedd-6493-32fd-b118-ad81b0d2a994",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "659a56a6-8a43-41de-976c-c5b1c849c8d2",
@@ -5088,7 +5177,8 @@
       "rgid": "601b5e30-af94-3350-981c-3a7ccfe010ff",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "44283bd1-e62f-4297-98c8-e8209cbb436c",
@@ -5144,7 +5234,8 @@
       "rgid": "3057a94d-976a-3881-bbe0-0d460cdcd6cc",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "ed417bae-aa70-45da-b71a-4fc7756c88d4",
@@ -5200,7 +5291,8 @@
       "rgid": "6a0f4783-61f4-3798-8f2b-9bfe59f5182d",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "410f2b9c-d4a9-4c5c-b077-ade24c20bb12",
@@ -5259,7 +5351,8 @@
       "rgid": "1a8179ec-7a42-3e98-9bad-f0e1df15cb1d",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "697f3f7a-11a4-443e-b598-2a4419218ef0",
@@ -5304,7 +5397,8 @@
       "rgid": "4b03c3c3-548d-3a17-acc3-37a4190a1c6c",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "3f61db00-9d65-4a4a-a47b-0febd45d24ab",
@@ -5357,7 +5451,8 @@
       "rgid": "4cbdf8de-6f33-40c9-9f15-799c4d5e218b",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "e6bed9c3-fb9c-4b86-a2e8-a6b1c4312952",
@@ -5410,7 +5505,8 @@
       "rgid": "5ee64e49-30d1-3803-a871-f1b1159fde3c",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "099680fb-9e82-42aa-afe4-b4751007b168",
@@ -5466,7 +5562,8 @@
       "rgid": "1e8138bc-c614-3217-b0de-bc2e03b4c9dc",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "762ddbd7-3a1f-496d-802c-9bbae280c139",
@@ -5515,7 +5612,8 @@
       "rgid": "20328c16-1b75-4979-b954-018127fbb3d8",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "8e403a26-4e03-4d7b-8b1b-45c6c7fb0429",
@@ -5560,7 +5658,8 @@
       "rgid": "c4950b4d-cd2f-39a4-b83d-210e4a853f2a",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "907ffd28-a206-40d8-916f-fab3f33e9429",
@@ -5616,7 +5715,8 @@
       "rgid": "909e7c30-838a-32ac-bf8b-c65a7e101fec",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "10376a7b-0767-4d2b-a2c3-38552bfdd0b1",
@@ -5666,7 +5766,8 @@
       "rgid": "a043938b-94d7-307b-a6cf-e15e4494a8fd",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "b9600a2d-5f98-4cf1-99e4-444252110e95",
@@ -5709,7 +5810,8 @@
       "rgid": "12e8510d-f95b-3b10-8b62-8048f2578844",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "51e550be-6451-42a6-8b32-d44033a21fd6",
@@ -5752,7 +5854,8 @@
       "rgid": "66c6544c-43bf-3d81-8278-680c5c1790fc",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "75d70734-b839-478e-8a4d-4341727dc556",
@@ -5814,7 +5917,8 @@
       "rgid": "c9d4a138-fd56-3173-92dd-b7c48ede65ee",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "efa60b9d-18c4-47a7-9338-564d55a1c04a",
@@ -5873,7 +5977,8 @@
       "rgid": "2335a168-3874-3ce8-b42d-9118f95386ff",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "1773ad01-f2bc-45b2-9bef-b9e1c7f4765f",
@@ -5929,7 +6034,8 @@
       "rgid": "e0678398-284b-3284-b15c-e48153f78187",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "08fff64f-6332-4b35-995d-ba6ff0937afd",
@@ -5970,7 +6076,8 @@
       "rgid": "843431ea-c658-3504-bb08-8b7aecb5da5d",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "a942893a-84d0-436a-bc7b-09710e914156",
@@ -6026,7 +6133,8 @@
       "rgid": "de9bd816-8c2f-3d2d-bbca-36e8ad611158",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "85aac069-0c21-43f0-95f4-ac0ddc9a9efa",
@@ -6071,7 +6179,8 @@
       "rgid": "91fef7a2-b7b8-3caf-b8b5-86a9dd852538",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "1374bd87-29c4-4197-bdee-9cf727159f71",
@@ -6127,7 +6236,8 @@
       "rgid": "b18ddebc-4d8b-415c-99c7-f76d6b6a65b3",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "1640a33c-6046-4e79-9327-6fb391f78491",
@@ -6186,7 +6296,8 @@
       "rgid": "6792b6d1-4e65-3c3c-9d20-d08aa1dcfc60",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "a7b5948b-07d7-4939-8664-8fd79e2db62c",
@@ -6233,7 +6344,8 @@
       "rgid": "8a9caa40-b7c6-33eb-a13c-6c15f09b1c44",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "c3d41b79-76ae-41b1-b48e-a6c8539c58ab",
@@ -6286,7 +6398,8 @@
       "rgid": "b7aa61ae-3572-32c0-8b93-6af78ea83760",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "b02c3c52-e1d1-4f3b-89e4-b804ad30bcba",
@@ -6327,7 +6440,8 @@
       "rgid": "e2f503d7-5488-3fe1-b3ac-f236d9f1b44c",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "56e5015d-1a73-43b6-a1d5-2a18f98b36db",
@@ -6371,7 +6485,8 @@
       "rgid": "4e98c9b4-92f6-3049-b9da-a1088b623672",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "74e7b087-8142-42fd-a267-5cc2926aff4c",
@@ -6427,7 +6542,8 @@
       "rgid": "f5093c06-23e3-404f-aeaa-40f72885ee3a",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "a660618b-7297-4283-8489-511071e076ac",
@@ -6468,7 +6584,8 @@
       "rgid": "1a272023-10d3-38ee-bab3-317b55fcc21d",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "d850bd35-02ba-466c-a5df-982494ea6f04",
@@ -6509,7 +6626,8 @@
       "rgid": "20c77fb4-1c9f-33c8-9d7e-c4977f11e847",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "aacfef4e-1ff5-4d6c-97a2-a4bc1b6b5aad",
@@ -6613,7 +6731,8 @@
       "rgid": "f2026101-945b-3d05-9ef4-aa718fc3feef",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "192b5168-cb31-467c-99e6-ca50c9c5720e",
@@ -6675,7 +6794,8 @@
       "rgid": "e8b7e7a3-ef56-34a5-bedf-085783c9a076",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "9d3fcc4b-300a-4dc6-ae0c-442664d0b173",
@@ -6720,7 +6840,8 @@
       "rgid": "4940b8aa-898b-3e60-9992-94e073bab6f6",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "84e34a46-3d08-4d8d-bd50-7d930475bcec",
@@ -6779,7 +6900,8 @@
       "rgid": "90878b63-f639-3c8b-aefb-190bdf3d1790",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "9ba11e5d-9ece-402e-9375-b1139665510e",
@@ -6859,7 +6981,8 @@
       "rgid": "38b4c840-16ce-40fa-b7c0-a354b7c87178",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "c9ffd3a7-6f69-4d57-9cda-ef9d1a04b6e7",
@@ -6915,7 +7038,8 @@
       "rgid": "6c291b8f-201e-3c25-8871-377b648b9ce3",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "d488ab92-8291-4935-a3cd-bee55e370baf",
@@ -6980,7 +7104,8 @@
       "rgid": "1e2debec-897c-3121-a42e-c01c9ac1eff6",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "f41479a4-e00b-4f33-b71c-74d03d03cfab",
@@ -7036,7 +7161,8 @@
       "rgid": "cb763b61-26ae-3fbb-80ff-946275a4e697",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "Don Henley"
+      "artistText": "Don Henley",
+      "barcode": ""
     },
     {
       "id": "7a0ac1be-b56b-4d7e-b40d-a18b83d5da10",
@@ -7089,7 +7215,8 @@
       "rgid": "eb8f4523-a2f2-385a-86b8-3a8e5651907d",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "Mike + the mechanics"
+      "artistText": "Mike + the mechanics",
+      "barcode": ""
     },
     {
       "id": "e17fa7f0-95dd-43b4-873c-cf44caec534c",
@@ -7142,7 +7269,8 @@
       "rgid": "a8095cf5-60d3-31c4-b612-15da5eded4b8",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "Shakatak"
+      "artistText": "Shakatak",
+      "barcode": ""
     },
     {
       "id": "033fd078-b93d-4c20-97ec-040797a4e62a",
@@ -7189,7 +7317,8 @@
       "rgid": "b01ca7be-675f-478d-ba39-d03e28d2d318",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "Unit five"
+      "artistText": "Unit five",
+      "barcode": ""
     },
     {
       "id": "4b4f9bae-6cc1-49f0-a086-742128e04144",
@@ -7222,7 +7351,8 @@
       "rgid": "",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "Santana"
+      "artistText": "Santana",
+      "barcode": ""
     },
     {
       "id": "710fa0db-4e80-4418-a890-1b635e65fed7",
@@ -7275,7 +7405,8 @@
       "rgid": "ef791eac-d21e-3afb-8501-2d673a013e49",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "Michael Cretu"
+      "artistText": "Michael Cretu",
+      "barcode": ""
     },
     {
       "id": "934504fd-1762-4083-b444-a715292ff72e",
@@ -7322,7 +7453,8 @@
       "rgid": "f370c1b4-fe41-41e3-8648-302364960e43",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "Claudia & Big Hand & Casino"
+      "artistText": "Claudia & Big Hand & Casino",
+      "barcode": ""
     },
     {
       "id": "c6848ed9-de63-42f6-a23b-b7b891650285",
@@ -7375,7 +7507,8 @@
       "rgid": "cc1ef8fb-7631-37ad-b543-8f4722f2545f",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "Far corporation"
+      "artistText": "Far corporation",
+      "barcode": ""
     },
     {
       "id": "ea5037b0-f5af-4b06-abe0-98015f8be6e2",
@@ -7431,7 +7564,8 @@
       "rgid": "efdf287b-4d24-40e6-a768-6f18b26324dd",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "Matt Bianco"
+      "artistText": "Matt Bianco",
+      "barcode": ""
     },
     {
       "id": "b64e3549-ce12-4f18-bdd8-b2752ca89c42",
@@ -7487,7 +7621,8 @@
       "rgid": "70706fd9-e724-37ed-8be5-243ff0dc5ab1",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "Laura Branigan"
+      "artistText": "Laura Branigan",
+      "barcode": ""
     },
     {
       "id": "c5587186-d9c7-4c05-8377-fa0c0a94e264",
@@ -7522,7 +7657,8 @@
       "rgid": "91d9ccb1-0c30-3413-8b66-9c2e9a2d86a8",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "George Michael"
+      "artistText": "George Michael",
+      "barcode": ""
     },
     {
       "id": "6e3cff3f-0d75-43f1-8ad1-9815c923f8e6",
@@ -7578,7 +7714,8 @@
       "rgid": "a2de1d1e-ed74-3317-8a72-d73934c0d474",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "Van Zant"
+      "artistText": "Van Zant",
+      "barcode": ""
     },
     {
       "id": "5d2295c5-76e5-44c4-a48c-d9a1adcc2485",
@@ -7634,7 +7771,8 @@
       "rgid": "fe1d2bcd-cdb6-333b-b2c6-8389e5890f04",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "Bryan Adams"
+      "artistText": "Bryan Adams",
+      "barcode": ""
     },
     {
       "id": "4a5ac49b-97c4-4440-8cf4-9bf1286ec233",
@@ -7690,7 +7828,8 @@
       "rgid": "270019a2-10a9-3635-92ba-839a5f2cb895",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "Dionne Warwick"
+      "artistText": "Dionne Warwick",
+      "barcode": ""
     },
     {
       "id": "5512ca42-924f-4ebd-806c-c6014d46a9eb",
@@ -7737,13 +7876,14 @@
       "rgid": "4abc2d79-a253-33a2-a7b5-7ce860552949",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "Roger Hodgson"
+      "artistText": "Roger Hodgson",
+      "barcode": ""
     },
     {
       "id": "cfeacb34-a489-473b-946b-196a91669123",
       "artistId": "",
       "title": "The history of the Hollies",
-      "year": null,
+      "year": 1975,
       "genre": "Pop",
       "cover": "mycovers/cfeacb34-a489-473b-946b-196a91669123-mwv6ptfa.jpg",
       "tracks": [
@@ -7785,7 +7925,8 @@
       "rgid": "",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "The Hollies"
+      "artistText": "The Hollies",
+      "barcode": ""
     },
     {
       "id": "db2b0044-d92c-42ba-b1ec-41de42280fda",
@@ -7838,7 +7979,8 @@
       "rgid": "a371b43e-ccac-3c88-b955-a645e2e10df1",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "Shakatak"
+      "artistText": "Shakatak",
+      "barcode": ""
     },
     {
       "id": "a7068d1b-2194-4d56-8c45-c5a9e46b5529",
@@ -7894,7 +8036,8 @@
       "rgid": "3a30fbc9-f118-3e8c-98a3-c9283f1c8f7a",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "7ca875f1-a78d-4618-bda4-eb4238933355",
@@ -7939,7 +8082,8 @@
       "rgid": "f81825b3-69cc-37ff-b409-fd138d47b013",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "33f194ab-ebe3-49ad-b246-883dabfc4923",
@@ -7989,7 +8133,8 @@
       "rgid": "c3749af5-0d0c-3ed1-b1c0-8b4a8f6c3436",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "fdedd68a-a498-4c8d-98ac-01ace8a163f4",
@@ -8045,7 +8190,8 @@
       "rgid": "7155e424-2bf4-30de-b997-fe2a352a494b",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "daf045e3-5706-4ca1-9aa8-8ff2896802d4",
@@ -8092,7 +8238,8 @@
       "rgid": "c4b68591-5d85-393e-9c97-d42a0d89900c",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "abcc44c9-8b7c-417f-b0a3-d4aff71714cb",
@@ -8148,7 +8295,8 @@
       "rgid": "d584f7e7-55b4-39a1-87e9-af3b86773132",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "2810add0-d584-4385-bb67-4ddd23a69505",
@@ -8201,7 +8349,8 @@
       "rgid": "51e2b9c7-d95d-3054-83be-8910ef6b9c4e",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "d771f058-babe-474a-8240-919d7dd11313",
@@ -8245,7 +8394,8 @@
       "rgid": "ee113645-7a6c-377c-91ac-e5cae75315d0",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "400065ad-d589-48a4-af9e-0f9b254f8729",
@@ -8298,7 +8448,8 @@
       "rgid": "50fa1bf7-cee9-3bc9-951b-19121c789744",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "b5297e83-0ae0-4eec-9047-28f4a5c07c0c",
@@ -8347,7 +8498,8 @@
       "rgid": "e6cc181c-42a0-35c1-a412-35b8d96e92b7",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "6bcb364a-07f2-4231-baa6-d2749f83295b",
@@ -8390,7 +8542,8 @@
       "rgid": "610138b1-1d41-3c54-9ef3-652734586f21",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "90810318-561a-46ee-8eaf-83595d09d089",
@@ -8443,7 +8596,8 @@
       "rgid": "2b07f108-6fc2-466e-a610-a79002aab1cc",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "The Beatles"
+      "artistText": "The Beatles",
+      "barcode": ""
     },
     {
       "id": "440c68a0-cd19-461e-b615-1471916bc123",
@@ -8496,7 +8650,8 @@
       "rgid": "8655fed3-10eb-3584-b100-357a73c594a7",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "Ian Hunter"
+      "artistText": "Ian Hunter",
+      "barcode": ""
     },
     {
       "id": "18e64254-a535-42be-b2dd-7542eeede06c",
@@ -8555,7 +8710,8 @@
       "rgid": "09064761-d34e-335b-a3da-eb4063042dc6",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "Elton John"
+      "artistText": "Elton John",
+      "barcode": ""
     },
     {
       "id": "115b37ee-3e6d-44e8-91aa-6acbc73a3d4e",
@@ -8626,7 +8782,8 @@
       "rgid": "0a7225eb-7177-3cdc-92d8-23e8541831ee",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "e78ca28d-1929-454c-889a-fcf829f54adc",
@@ -8670,7 +8827,8 @@
       "rgid": "aa86c6bb-d1c7-3a03-bcb4-3c6f0a469328",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "13b0e5a5-a912-41e3-9247-15df5eeaf5c2",
@@ -8717,7 +8875,8 @@
       "rgid": "863a205e-07c3-3930-8561-a23045719466",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "1919b1b3-4075-4d16-aba2-e814c7ffb1ec",
@@ -8761,7 +8920,8 @@
       "rgid": "81d890d2-e71a-3e96-b3f1-4ddb3b6feb81",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "5ad156aa-b40c-4175-887c-7c1322774c03",
@@ -8811,7 +8971,8 @@
       "rgid": "1fadec3d-7451-32e8-9194-ad7e5312cb9b",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "c46bb0ae-2c33-427f-ba03-0d64ec7d0c3e",
@@ -8906,7 +9067,8 @@
       "rgid": "f2e5d462-6ec1-3cf8-8ea8-06eab8fe51f5",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "792776b6-59fd-43fb-92c4-f92635cb75df",
@@ -8956,7 +9118,8 @@
       "rgid": "adcc32d7-cb30-3201-84fa-488e35c9c9ed",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "5bfdcd14-2f71-4a2c-b303-8aff1703eb89",
@@ -9009,7 +9172,8 @@
       "rgid": "96e0f4a1-52b2-3da7-a11f-1cfa861baeb6",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "19f4e7ac-0047-48a0-a281-2b0dcc63872d",
@@ -9068,7 +9232,8 @@
       "rgid": "f599ecff-d76c-361a-97c2-523d4aa1f0b4",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "5093510d-2c05-4b43-a5de-edaac3530416",
@@ -9091,7 +9256,8 @@
       "rgid": "bc68ceea-7838-4c1d-8cc0-920ca1dc55d9",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "024ecbf3-31f2-4fc6-9dc0-efb8c8fac3c1",
@@ -9153,7 +9319,8 @@
       "rgid": "ffcfe407-d820-38ba-a798-8734b5dff61c",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "c474d757-44eb-478b-9678-36be56fa6f26",
@@ -9206,7 +9373,8 @@
       "rgid": "b76520a1-3c5f-3a0c-a755-4c4d99b97c98",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "0743c6a4-4e94-4b34-97a1-7fcb86996fd8",
@@ -9259,7 +9427,8 @@
       "rgid": "48bb31b2-1b07-38ec-9ef2-3bb52c1f9411",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "3b0a8d57-e9bf-45ef-a729-ba26f75ea63e",
@@ -9309,7 +9478,8 @@
       "rgid": "cd5b8b39-cdfd-337a-9fab-c2571be315c0",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "286e7efc-8154-4961-b477-99c0c299fb45",
@@ -9371,7 +9541,8 @@
       "rgid": "1f94530c-4206-3c2f-a3e8-8f9bed86590e",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "48eb5636-6dc2-4225-9840-e18827752c10",
@@ -9418,7 +9589,8 @@
       "rgid": "ecb68a84-e8dd-301b-979a-d185e3cc87e4",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "9d622f15-e9ac-46a1-97a8-41132c8d0b31",
@@ -9469,7 +9641,8 @@
       "rgid": "1fffea03-11a4-435f-bf68-62abfc668ce4",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "ff05605a-1a37-4647-94e5-b9dd6594c51c",
@@ -9540,7 +9713,8 @@
       "rgid": "1714d8ac-6d18-352e-a905-7774d1c49c1a",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "Kim Larsen"
+      "artistText": "Kim Larsen",
+      "barcode": ""
     },
     {
       "id": "9efb2476-0d19-4324-8be8-f25877658cb9",
@@ -9585,7 +9759,8 @@
       "rgid": "dadda20e-1b62-44c6-a5e5-244fd72f8508",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "Broken Home"
+      "artistText": "Broken Home",
+      "barcode": ""
     },
     {
       "id": "60cb7ac7-54e4-4625-9612-10ca8cc2a414",
@@ -9635,7 +9810,8 @@
       "rgid": "871da799-a7f7-39df-8332-e246584458dd",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "72b7114d-efd6-48e8-a677-347e92a6ee47",
@@ -9682,7 +9858,8 @@
       "rgid": "ef55850c-7b38-30fc-8f8d-d10f28784094",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "6ac29ebb-8c88-4ae1-bd70-033d0990210e",
@@ -9735,7 +9912,8 @@
       "rgid": "6c08878c-d6a1-37b6-84c3-9566748545c1",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "ea0660a5-0b13-43b8-a2ae-0ad26ee776f0",
@@ -9791,7 +9969,8 @@
       "rgid": "5fdea541-32fc-3b17-b7c4-50b40f65203d",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "10e61f81-2e85-4167-b8ef-cf0ad896c1a4",
@@ -9850,7 +10029,8 @@
       "rgid": "3a31800f-1916-3f4c-a7ae-26b783d00670",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "08818b63-074d-4de3-a185-d95cc3770e07",
@@ -9906,7 +10086,8 @@
       "rgid": "da556835-e464-3389-881f-362ef8f984b3",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "50961fde-763a-4a55-a58b-6b8801c78382",
@@ -9951,7 +10132,8 @@
       "rgid": "b0732b50-1b4e-34a3-bd82-d23c8437d6ba",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "9cb229ad-0e3d-4f9f-abaf-6f2665aebb8c",
@@ -10002,7 +10184,8 @@
       "rgid": "4f529712-d3c9-3cb5-aa0e-3e4780735d1c",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "0f5d1627-1ebb-4e16-8d46-b64ac207409e",
@@ -10047,7 +10230,8 @@
       "rgid": "8ee07b4e-25bb-36cc-9cc5-7330b7776f71",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "Kiss"
+      "artistText": "Kiss",
+      "barcode": ""
     },
     {
       "id": "11e48f27-f1dd-4019-94fc-9397b80c7a84",
@@ -10081,7 +10265,8 @@
       "rgid": "",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "Tore Hansen"
+      "artistText": "Tore Hansen",
+      "barcode": ""
     },
     {
       "id": "f9ac8461-2016-4b7a-8c8c-fc706e972b17",
@@ -10126,7 +10311,8 @@
       "rgid": "04bdecbc-f9bd-4614-99f4-71d5822eff2f",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "Delta Cross Band"
+      "artistText": "Delta Cross Band",
+      "barcode": ""
     },
     {
       "id": "283b2d17-9151-45a0-8cf8-f1ad21d3e461",
@@ -10203,7 +10389,8 @@
       "rgid": "69ce61c8-127f-3809-95d8-62fdf3ae1347",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "Queen"
+      "artistText": "Queen",
+      "barcode": ""
     },
     {
       "id": "1fe8f7b6-6f39-4713-81df-78a4ddcf9b9b",
@@ -10259,7 +10446,8 @@
       "rgid": "ecdb2790-1e8b-414a-9710-4738f42032c3",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "Frankie Miller"
+      "artistText": "Frankie Miller",
+      "barcode": ""
     },
     {
       "id": "1dba0f50-2cda-4a4a-bc14-20883bebff7e",
@@ -10304,7 +10492,8 @@
       "rgid": "85acdb79-10db-3647-9b45-f2b701f40a1e",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "Diana Ross"
+      "artistText": "Diana Ross",
+      "barcode": ""
     },
     {
       "id": "574caac8-c21e-4eb4-9eaa-f456db49992c",
@@ -10360,7 +10549,8 @@
       "rgid": "edb7bc18-e4f1-33c0-ad9e-ef748664dfde",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "8a6e8c76-036b-40a4-8914-7c2224833c9e",
@@ -10416,7 +10606,8 @@
       "rgid": "1833c951-a01f-3b37-9b37-15e180e69bc8",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "dd0fdb1e-4136-4526-b139-1f6d044ac52e",
@@ -10461,7 +10652,8 @@
       "rgid": "7269afc9-c5d9-3040-99bc-382cae70e215",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "8e8d96eb-417f-480f-ac32-6f4079b9a85f",
@@ -10506,7 +10698,8 @@
       "rgid": "b29a37cd-e84f-435e-a671-fd7541f65c53",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "cf624ccb-f0fd-46ad-bbc6-39fba83d8c7e",
@@ -10562,7 +10755,8 @@
       "rgid": "24b59933-12b7-3f19-97d2-14891192f06b",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "5fd31966-00d7-4c67-ad8d-43f14d65a5e1",
@@ -10607,7 +10801,8 @@
       "rgid": "f79a9d2a-7dd2-31b8-a1aa-171dc7d1507d",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "0d430383-1a14-4e90-bfda-5d49af240eb1",
@@ -10654,7 +10849,8 @@
       "rgid": "687504dc-f2c9-3c39-a110-0ede7c794aa6",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "a12bbde1-fb29-44ea-b99f-8fd745769d37",
@@ -10701,7 +10897,8 @@
       "rgid": "1077f2e1-bd79-3050-a434-5b9e039062e3",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "20f54c78-f47c-4465-91f6-ef56e960bd7f",
@@ -10752,7 +10949,8 @@
       "rgid": "41a60f4e-fdf1-49d9-a7fc-fbcd3d52c689",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "828cbe51-5838-480f-aba5-eb80fa033a96",
@@ -10801,7 +10999,8 @@
       "rgid": "a19f57cc-67e7-4174-beaf-169b5797ed7c",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "5117ad84-01a6-4a68-80be-0e26db405cd0",
@@ -10869,14 +11068,15 @@
       "rgid": "ad04187e-4435-3f28-be27-99b08aea7738",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "Suzi Quatro"
+      "artistText": "Suzi Quatro",
+      "barcode": ""
     },
     {
       "id": "b19aa1ef-ab02-4d06-8487-cbc4057666d1",
       "artistId": "",
       "title": "Nein Danke",
-      "year": null,
-      "genre": "",
+      "year": 2019,
+      "genre": "Synth pop",
       "cover": "mycovers/b19aa1ef-ab02-4d06-8487-cbc4057666d1-mwv6m8eh.jpg",
       "tracks": [
         "Soma Coma",
@@ -10901,7 +11101,8 @@
       "rgid": "",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "Apoptgyma Berzerk"
+      "artistText": "Apoptgyma Berzerk",
+      "barcode": ""
     },
     {
       "id": "804192b5-5da5-48f1-b658-7ccd29e95b81",
@@ -10964,7 +11165,8 @@
       "rgid": "217877c6-9d80-4976-8724-18465a95c6f2",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "Kiss"
+      "artistText": "Kiss",
+      "barcode": ""
     },
     {
       "id": "2196b8a9-e845-461e-b704-6803d9c6eb99",
@@ -11020,7 +11222,8 @@
       "rgid": "58d6af7e-f23f-4e00-9722-3878f00cfadf",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "Lars Kilevold"
+      "artistText": "Lars Kilevold",
+      "barcode": ""
     },
     {
       "id": "54e31640-9fff-4dc0-9f17-1ca20b9cccb8",
@@ -11076,7 +11279,8 @@
       "rgid": "5dc38932-b507-3bcd-94a9-3b39c1d96526",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "Santana"
+      "artistText": "Santana",
+      "barcode": ""
     },
     {
       "id": "a9b1d158-a7cb-444b-9434-a2c748046474",
@@ -11132,7 +11336,8 @@
       "rgid": "411219a7-856c-4cd0-a243-3833b58d670f",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "Smokie"
+      "artistText": "Smokie",
+      "barcode": ""
     },
     {
       "id": "60d1c79b-19fd-4a81-89e8-61de29fdc59b",
@@ -11166,7 +11371,8 @@
       "rgid": "",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "David Bowie"
+      "artistText": "David Bowie",
+      "barcode": ""
     },
     {
       "id": "4dce6875-0600-4d0b-b12f-39cbfae3f9a7",
@@ -11211,7 +11417,8 @@
       "rgid": "d6a91ad3-5c7f-4f6c-acc8-9131d67031aa",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "Franz Beckerlee"
+      "artistText": "Franz Beckerlee",
+      "barcode": ""
     },
     {
       "id": "111bd9eb-4bb0-4f1d-9607-cc737d94145b",
@@ -11244,7 +11451,8 @@
       "rgid": "",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "Jimi Hendrix"
+      "artistText": "Jimi Hendrix",
+      "barcode": ""
     },
     {
       "id": "4bd2f8a3-4dda-4b74-a236-253cb06d2279",
@@ -11284,7 +11492,8 @@
       "rgid": "",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "Various"
+      "artistText": "Various",
+      "barcode": ""
     },
     {
       "id": "506ad5d4-479a-49c2-8d84-d328c61efe2d",
@@ -11323,7 +11532,8 @@
       "rgid": "",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "Moron Cafe"
+      "artistText": "Moron Cafe",
+      "barcode": ""
     },
     {
       "id": "2594f55c-272b-4ba2-ac3d-33139131bb9f",
@@ -11379,7 +11589,8 @@
       "rgid": "a0a6e8e0-71dc-39d3-9f1f-066ae17e869b",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "Black Sabbath"
+      "artistText": "Black Sabbath",
+      "barcode": ""
     },
     {
       "id": "523f3b73-6937-484c-9e68-ac5a4230608a",
@@ -11429,7 +11640,8 @@
       "rgid": "8169e694-095b-3e29-a1d7-3853d5242036",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "Gary Moore"
+      "artistText": "Gary Moore",
+      "barcode": ""
     },
     {
       "id": "3c1f5137-1b47-4f90-bfbd-1b23d7435c15",
@@ -11476,7 +11688,8 @@
       "rgid": "",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "David Bowie"
+      "artistText": "David Bowie",
+      "barcode": ""
     },
     {
       "id": "82138ffb-6da4-42ac-8884-3f0e12023da6",
@@ -11532,7 +11745,8 @@
       "rgid": "b44bc358-a28f-3a1f-b07e-604910f12d37",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "2736b38b-5557-4d10-90aa-947e041fe66c",
@@ -11591,7 +11805,8 @@
       "rgid": "fdbc4f51-817d-33ab-af9f-4bcc22286932",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "a9d64254-ba1f-4331-a7eb-c6107a12018a",
@@ -11646,7 +11861,8 @@
       "rgid": "e2316b84-25ed-41fd-880e-77a6d3c3f359",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "0ec78e66-2de3-4e63-bb76-53d105725902",
@@ -11729,7 +11945,8 @@
       "rgid": "e335177c-b3b7-4c28-9a10-ad4679741e9c",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "5aa493c3-9b77-4d44-ae7b-dd9531384be0",
@@ -11785,7 +12002,8 @@
       "rgid": "6af00e13-eae1-3ad2-a8d1-b66187163914",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "13411a65-c102-4c76-a7ad-365a3c93e244",
@@ -11847,7 +12065,8 @@
       "rgid": "78ca3864-965a-307b-b010-57593b763d26",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "35d9598e-b7ce-403d-814d-95cbf7a6eba6",
@@ -11912,7 +12131,8 @@
       "rgid": "83cbbc45-46bc-3175-9aaa-2492d65723a8",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "f4183196-1b4a-4b51-bfc0-952bee8eb61f",
@@ -11974,7 +12194,8 @@
       "rgid": "36e88085-9fb8-377a-98b2-20d64d9633e3",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "a23164ba-2f7b-4104-bcc6-1473358bbe43",
@@ -12025,7 +12246,8 @@
       "rgid": "d8cf139f-a064-3c3c-ae7a-8cf5a4719632",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "0104882f-47fc-4f01-9565-a007a81e78c3",
@@ -12074,7 +12296,8 @@
       "rgid": "8fb32a19-64af-38f7-812a-0b450ef3ba99",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "eb68d475-6c37-42f9-9e98-c489998f7c3a",
@@ -12147,7 +12370,8 @@
       "rgid": "85ac6c1f-0cbd-3f99-9548-48a4f35f2199",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "14b40f43-deec-468c-b67b-cbded59363f9",
@@ -12262,7 +12486,8 @@
       "rgid": "5d1b18d7-567e-3779-bcbf-8a24df5f823a",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "478b47ce-bd2b-4a63-8ba7-55780d1b4bd0",
@@ -12318,7 +12543,8 @@
       "rgid": "3053c046-7bf3-34e7-b314-1fa2682ca81b",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "Chicago"
+      "artistText": "Chicago",
+      "barcode": ""
     },
     {
       "id": "7085e1b6-92d4-4560-b4ce-f9f3d1e2c3b7",
@@ -12374,7 +12600,8 @@
       "rgid": "3dafdde9-a5a6-3be4-b555-e68fffbf49d0",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "Chicago"
+      "artistText": "Chicago",
+      "barcode": ""
     },
     {
       "id": "0a961d12-1892-40d7-aa8d-0dde411325d1",
@@ -12424,7 +12651,8 @@
       "rgid": "adff6f8a-828f-4109-9521-4a92c884227e",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "Jerusalem"
+      "artistText": "Jerusalem",
+      "barcode": ""
     },
     {
       "id": "bbcbe198-ed7b-4602-b5f4-d0e67326ae3e",
@@ -12480,7 +12708,8 @@
       "rgid": "8e438b76-bcf3-4dd2-b0e7-743d7422bfb2",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "Jerusalem"
+      "artistText": "Jerusalem",
+      "barcode": ""
     },
     {
       "id": "7eb10fbe-d71a-48ed-b819-28644474e6e0",
@@ -12542,7 +12771,8 @@
       "rgid": "6b513263-4dbe-42a1-94e6-495d7d746b61",
       "singles": null,
       "folderId": "dea0cdc6-a8bf-4904-b075-837147af132f",
-      "artistText": "Jerusalem"
+      "artistText": "Jerusalem",
+      "barcode": ""
     },
     {
       "id": "24802230-79cd-4441-99a5-c06e75e5cebd",
@@ -12589,7 +12819,8 @@
       "rgid": "ba1d0c2a-bb07-38bc-835c-a880f76f1309",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "df75056a-ba97-4d47-abbf-33db9179c510",
@@ -12640,7 +12871,8 @@
       "rgid": "63eba062-847c-3b73-8b0f-6baf27bba6fa",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "45d3bfdb-362c-4683-a16a-6352c6977207",
@@ -12708,7 +12940,8 @@
       "rgid": "ba1259eb-d41e-41c5-a70c-0e6fa73e6708",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "1985a4b6-45e3-4809-8505-75f3d6b9b537",
@@ -12777,7 +13010,8 @@
       "rgid": "a73cecde-0923-40ad-aad1-e8c24ba6c3d2",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "11a96843-dec1-49e2-9cf4-1deb580fdb69",
@@ -12842,7 +13076,8 @@
       "rgid": "4d9ec1c2-58ec-48a4-aa0a-916718adead0",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "8a1591cb-3523-4506-ac99-82b504275ad8",
@@ -12913,7 +13148,8 @@
       "rgid": "f060c8fd-bec9-426e-800e-8efc040a71e6",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "e35bcf9f-abef-4f95-ad79-ed617fe83d8b",
@@ -12978,7 +13214,8 @@
       "rgid": "30e9785b-7b50-4d29-b3d1-96fb55e3397f",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "0a4c4462-37e2-4de4-8dde-91e6e742ca64",
@@ -13033,7 +13270,8 @@
       "rgid": "e86d6219-f5a2-4edd-bf2b-3f9eab190ae0",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "bf46ada2-bd34-4a26-8a5e-a108a2a241b3",
@@ -13090,7 +13328,8 @@
       "rgid": "f1d08326-c23b-4b43-be3b-20b33ab10bf6",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "d6c19e2f-a6cc-4404-a394-77adb11f5b27",
@@ -13167,7 +13406,8 @@
       "rgid": "d2e4838d-90e1-471c-bda0-fd816dabb2d4",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "fa30fa91-b1cc-4c42-a076-d1ed8429756d",
@@ -13283,7 +13523,8 @@
       "rgid": "67727253-f1c0-4243-9270-f9f1401c3b8c",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "bc3271ff-b58d-45d2-8bf8-8696ed04e91a",
@@ -13330,7 +13571,8 @@
       "rgid": "2c049f28-a4e0-41c9-b7d8-e0a98951f357",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "59bcf39c-0083-4335-a1fa-4041de09acee",
@@ -13395,7 +13637,8 @@
       "rgid": "0dcc84fb-c592-46e9-ba92-a52bb44dd553",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "8ef2bb43-7201-4b1e-a590-1fa1dcc1e040",
@@ -13484,7 +13727,8 @@
       "rgid": "1c4770b3-b7a3-4d44-a7a9-8e2dbb74b85a",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "2e527fc2-cbe6-4f01-91ad-d5143a7b437c",
@@ -13576,7 +13820,8 @@
       "rgid": "0441b1b2-de57-4a9a-b007-1f6e159921d5",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "86870e2d-4222-4955-b8d4-f4960a61267c",
@@ -13621,7 +13866,8 @@
       "rgid": "2a6b9e56-7314-4709-9dc7-924cdc300385",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "01a8a992-4897-4506-bb67-756c0d570c0e",
@@ -13698,7 +13944,8 @@
       "rgid": "71c3eed6-466c-4aef-ad12-65a36d19467a",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "b13e3dfc-6dd4-4ec1-8e62-e2ceb362664e",
@@ -13760,7 +14007,8 @@
       "rgid": "9ae7e7e9-ac40-4874-bd43-d77a9bb9b617",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "4d9314a5-b93c-4f19-821d-1d5229d34690",
@@ -13816,7 +14064,8 @@
       "rgid": "4a4213d0-f224-3d51-bcca-476f61162681",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "972423d1-a0ac-4d10-9361-593d9da46387",
@@ -13896,7 +14145,8 @@
       "rgid": "4838a3c9-fd2b-30a5-83eb-e32545b5d7fc",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "a618ee9a-d577-40f7-9f85-ede0dfc67560",
@@ -13941,7 +14191,8 @@
       "rgid": "e82ba8db-3712-3de0-bbe5-0311b89db7e2",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "f6abfe8f-9075-4a29-a245-d58fa2486738",
@@ -13997,7 +14248,8 @@
       "rgid": "cc0ef7ba-01f1-3faf-8238-b63369ff5d2b",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "931743a4-5bd2-44d9-bfe2-79586f480610",
@@ -14047,7 +14299,8 @@
       "rgid": "b13da40b-fb15-382e-b305-b65ced849782",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "7827e0f8-c53b-4c00-82a5-bde888e50512",
@@ -14070,7 +14323,8 @@
       "rgid": "1b6bb99e-d50d-42c0-990d-b882ba187ed6",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "2fecb984-3d59-46dc-a5ab-f4a83e6711ea",
@@ -14115,7 +14369,8 @@
       "rgid": "0c977adb-6dd3-330c-9acb-a40d2104a539",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "06b23cf9-7d08-4cf1-a520-5e486e3d0c93",
@@ -14154,7 +14409,8 @@
       "rgid": "e517105e-097c-4a19-af4a-4e4dc08b2d97",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "28dec265-6f35-4cb9-8fa5-4b5c57715075",
@@ -14210,7 +14466,8 @@
       "rgid": "515d36a9-a39a-35d8-a522-7f5670fe558e",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "dbe082c2-16e8-4272-92cc-39ee6301b640",
@@ -14266,7 +14523,8 @@
       "rgid": "fb2dc90c-9f8a-3fa3-b9bc-2001dbe6a561",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "f9afa958-be40-4b50-942f-6269e43c14c1",
@@ -14309,7 +14567,8 @@
       "rgid": "f06004c2-50ec-4554-8f1e-6c7fce2f231e",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "597b9e19-0944-4c75-b1dd-de5ad6e4a3e5",
@@ -14360,7 +14619,8 @@
       "rgid": "254e2d8e-bce5-4662-9bca-1fcb5ab97181",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "aa534622-1ecc-4e9a-8d68-78bd3f6480b9",
@@ -14422,7 +14682,8 @@
       "rgid": "ef78739b-ea31-32e2-a927-58fe228c7354",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "899a4a2c-a13a-48ee-9f3f-dbf42dc44fa3",
@@ -14477,7 +14738,8 @@
       "rgid": "2a81c989-e814-481b-bbb8-7700c3738091",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "660225d0-0236-4cbf-ab7d-e94e2d5dec80",
@@ -14566,7 +14828,8 @@
       "rgid": "f2a4964c-ccb2-3fef-b190-ae835f411e41",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "797b783c-53a2-4284-93b3-2f22e11068b4",
@@ -14622,7 +14885,8 @@
       "rgid": "d1445e5e-1150-38bb-8767-f1c86b278976",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "21bb99d0-5c0a-48c5-863a-04bf161533bf",
@@ -14678,7 +14942,8 @@
       "rgid": "0103c698-c972-3de3-897f-0907814affca",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "08279853-e183-408c-80a8-f66fed9da765",
@@ -14731,7 +14996,8 @@
       "rgid": "1ba7c980-4882-31fb-9918-12791f59d303",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "d9532bcd-571d-4561-a0c5-4986fd15ddb6",
@@ -14799,7 +15065,8 @@
       "rgid": "503e5b85-df2a-365a-82e4-32ca30538d8d",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "e89b11d8-b693-40c9-a860-df87c818ca6b",
@@ -14867,7 +15134,8 @@
       "rgid": "1428e1d2-119e-3739-bee7-42bb6835a7f9",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "6b2fe546-32b2-43b1-aa44-3767e367e0a7",
@@ -14929,7 +15197,8 @@
       "rgid": "1fe2c990-8b5f-38fc-ad00-d288da963969",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     },
     {
       "id": "26351264-7657-4f88-9ad0-b29783341e50",
@@ -14985,7 +15254,8 @@
       "rgid": "4c66e1db-6315-405b-b655-24f228c53a8c",
       "singles": null,
       "folderId": "",
-      "artistText": ""
+      "artistText": "",
+      "barcode": ""
     }
   ]
 }
