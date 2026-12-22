@@ -242,11 +242,90 @@ with sync_playwright() as p:
     pg.evaluate("localStorage.setItem('vinylVault.sync', JSON.stringify({sha:'s-gammel', dirty:true}))")
     pg.reload(); wait_js(pg, "loadState==='ok'", 10000); pg.wait_for_timeout(500)
     check(pg.locator("#modal").count() == 0 and pg.evaluate("sync.sha") == "etter-lukking" and not pg.evaluate("sync.dirty"), "ingen falsk «Ulagrede endringer» når lagringen rakk å bli ferdig")
-    # ekte konflikt: samlingen er endret et annet sted
-    pg.evaluate("db.albums[0].notes='lokal '+Date.now(); writeCache(); localStorage.setItem('vinylVault.sync', JSON.stringify({sha:'etter-lukking', dirty:true}))")
-    d = json.loads(GH["content"]); d["albums"][1]["notes"] = "endret på en annen enhet"; GH["content"] = json.dumps(d); GH["sha"] = "annen-enhet"
-    pg.reload(); pg.wait_for_timeout(1500)
-    check("Ulagrede endringer" in pg.evaluate("document.querySelector('#modal h2')?.textContent||''"), "ekte konflikt gir fortsatt spørsmål")
+
+    print("\nTo enheter")
+    def other(fn, sha):   # «den andre enheten» lagrer til GitHub
+        d = json.loads(GH["content"]); fn(d); GH["content"] = json.dumps(d); GH["sha"] = sha
+    h2 = lambda: pg.evaluate("document.querySelector('#modal h2')?.textContent||''")
+    ids = pg.evaluate("db.albums.filter(a=>a.artistId).slice(0,6).map(a=>a.id)")
+    al_of = lambda d, i: next(x for x in d["albums"] if x["id"] == i)
+    # ulike plater, og ulike felt på samme plate
+    pg.evaluate("ids=>{album(ids[0]).notes='HER'; album(ids[1]).genre='HerSjanger'; db.albums=db.albums.filter(a=>a.id!==ids[4]); save()}", ids)
+    def f1(d):
+        al_of(d, ids[1])["notes"] = "DER"; al_of(d, ids[2])["notes"] = "DER2"
+        d["albums"] = [x for x in d["albums"] if x["id"] != ids[3]]
+        d["albums"].append({**al_of(d, ids[2]), "id": "ny-der", "title": "Ny der", "rgid": ""})
+    other(f1, "der-1")
+    pg.evaluate("void pushNow()"); wait_js(pg, "!sync.dirty && !pushing", 8000)
+    res = json.loads(GH["content"]); have = {x["id"] for x in res["albums"]}
+    check(h2() == "", "endringer på ulike felt slås sammen uten spørsmål")
+    check(al_of(res, ids[0])["notes"] == "HER" and al_of(res, ids[1])["genre"] == "HerSjanger" and al_of(res, ids[1])["notes"] == "DER" and al_of(res, ids[2])["notes"] == "DER2", "begge enheters endringer er lagret")
+    check("ny-der" in have and ids[3] not in have and ids[4] not in have, "ny plate kommer med, og slettede plater forblir slettet")
+    # samme felt endret begge steder
+    for pick, want in [("mine", "HER3"), ("theirs", "DER3")]:
+        pg.evaluate("i=>{album(i).notes='HER3'; album(i).genre='G'+Date.now(); save()}", ids[0])
+        other(lambda d: al_of(d, ids[0]).update(notes="DER3"), "der-" + pick)
+        pg.evaluate("void pushNow()"); wait_js(pg, "!!document.querySelector('.clash')", 8000)
+        pg.keyboard.press("Escape"); pg.mouse.click(3, 3); pg.wait_for_timeout(200)
+        check(pg.locator(".clash").count() == 1 and "HER3" in pg.inner_text(".clash") and "DER3" in pg.inner_text(".clash"), f"samme felt endret begge steder: spør, og kan ikke lukkes uten valg ({pick})")
+        pg.click(f"[data-pick={pick}]"); wait_js(pg, "!sync.dirty && !pushing", 8000)
+        x = al_of(json.loads(GH["content"]), ids[0]); check(x["notes"] == want and x["genre"].startswith("G"), f"valget gjelder bare feltet det er spurt om ({pick})", x["notes"])
+        pg.evaluate("i=>{album(i).notes='nullstilt'; save(); void pushNow()}", ids[0]); wait_js(pg, "!sync.dirty && !pushing", 8000)
+    # slettet her, endret der -> beholdes, sammen med artisten
+    r = pg.evaluate("""()=>{const A={artists:[{id:'a',name:'A'}],folders:[],albums:[blankAlbum({id:'1',artistId:'a',title:'T',added:'x'})]}, c=x=>JSON.parse(JSON.stringify(x));
+      const mine=c(A), th=c(A); mine.artists=[]; mine.albums=[]; th.albums[0].notes='n'; const m=merge3(A,mine,th);
+      const m2=c(A), t2=c(A); m2.artists.push({id:'b1',name:'Ny'}); m2.albums.push(blankAlbum({id:'2',artistId:'b1',title:'P'})); t2.artists.push({id:'b2',name:'ny'}); t2.albums.push(blankAlbum({id:'3',artistId:'b2',title:'p',notes:'x'})); const n=merge3(A,m2,t2);
+      return [m.db.albums.length,m.db.artists.length,n.db.artists.length,n.db.albums.length]}""")
+    check(r == [1, 1, 2, 2], "slettet her og endret der beholdes; samme nye artist og plate på begge enheter blir én", r)
+    # ulagrede endringer ved oppstart
+    pg.evaluate("i=>{album(i).notes='før omstart'; writeCache(); localStorage.setItem('vinylVault.sync', JSON.stringify({sha:sync.sha, dirty:true}))}", ids[0])
+    other(lambda d: al_of(d, ids[2]).update(notes="mens lukket"), "der-9")
+    pg.reload(); wait_js(pg, "typeof loadState!=='undefined' && loadState==='ok' && sync.sha==='der-9'", 10000); pg.wait_for_timeout(300)
+    check(h2() == "" and pg.evaluate("ids=>[album(ids[0]).notes,album(ids[2]).notes]", ids) == ["før omstart", "mens lukket"], "ulagrede endringer slås sammen ved oppstart")
+    pg.evaluate("void pushNow()"); wait_js(pg, "!sync.dirty && !pushing", 8000)
+
+    # nøkkelen går ut med ulagrede endringer
+    pg.evaluate("i=>{album(i).notes='før utløp'; save(); lockOut('utløpt')}", ids[0])
+    other(lambda d: al_of(d, ids[2]).update(notes="etter utløp"), "der-10")
+    pg.reload(); wait_js(pg, "typeof loadState!=='undefined' && loadState==='ok'", 10000); pg.wait_for_timeout(700)
+    check(pg.evaluate("i=>album(i).notes", ids[0]) == "før utløp" and pg.evaluate("sync.dirty"), "utløpt nøkkel: ulagrede endringer blir liggende på enheten")
+    pg.evaluate("token='test'; ls.set(TOKEN_KEY,'test'); void afterUnlock()"); wait_js(pg, "sync.sha==='der-10'", 8000); pg.evaluate("void pushNow()"); wait_js(pg, "!sync.dirty && !pushing", 8000)
+    d = json.loads(GH["content"]); check([al_of(d, i)["notes"] for i in (ids[0], ids[2])] == ["før utløp", "etter utløp"], "ny nøkkel: endringene slås sammen og lagres")
+
+    print("\nSkjema og tilbakeknapp")
+    go(pg, "#/samling"); go(pg, "#/artister"); m = lambda: pg.locator("#modal").count(); hsh = lambda: pg.evaluate("location.hash")
+    pg.evaluate("albumForm(null)"); pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
+    check(m() == 0 and hsh() == "#/artister", "urørt skjema lukkes uten spørsmål")
+    for how in ["Escape", "utenfor", "Avbryt", "tilbake"]:
+        pg.evaluate("albumForm(null)"); pg.wait_for_timeout(100); pg.fill("#fTitle", "Halvferdig")
+        if how == "Escape": pg.keyboard.press("Escape")
+        elif how == "utenfor": pg.mouse.click(5, 450)
+        elif how == "Avbryt": pg.click("#modal .acts [data-close]")
+        else: pg.go_back()
+        pg.wait_for_timeout(300)
+        ok = pg.locator(".discard").count() == 1; pg.click("[data-dis=no]")
+        check(ok and pg.input_value("#fTitle") == "Halvferdig" and hsh() == "#/artister", f"utfylt skjema spør før det forkastes ({how})")
+        if how == "tilbake": pg.go_back(); pg.wait_for_timeout(300)
+        else: pg.keyboard.press("Escape")
+        pg.click("[data-dis=yes]"); pg.wait_for_timeout(400)
+        check(m() == 0 and hsh() == "#/artister", f"«Forkast» lukker skjemaet og blir på siden ({how})")
+    pg.click("[data-info]"); pg.wait_for_timeout(200); pg.go_back(); pg.wait_for_timeout(300)
+    check(m() == 0 and hsh() == "#/artister", "tilbake lukker et vindu uten å bytte side")
+    pg.go_back(); pg.wait_for_timeout(400); check(hsh() == "#/samling", "neste tilbake går til forrige side", hsh())
+    pg.evaluate("albumForm(null)"); pg.fill("#fTitle", "Historikktest"); pg.click("button[form=alf]"); pg.wait_for_timeout(500)
+    check(m() == 0 and hsh().startswith("#/artist/"), "lagring går til artisten"); pg.go_back(); pg.wait_for_timeout(500)
+    check(m() == 0 and hsh() == "#/samling", "tilbake etter lagring går til forrige side", hsh())
+    pg.evaluate("db.albums=db.albums.filter(a=>a.title!=='Historikktest')")
+
+    print("\nStrekkode og dobbel plate")
+    r = pg.evaluate("""()=>{const a=(t,n)=>({title:t,artistText:n,folderId:'f'}); return [
+      sameBarcode('075992738729','0075992738729'), sameBarcode('0075992738729','075992738729'), sameBarcode('5099902987729','099902987729'),
+      sameAlbum(a('Alive','X'),'X','Alive (Live)',''), sameAlbum(a('Alive','X'),'X','Alive (Deluxe Edition)',''), sameAlbum(a('Help!','Beatles'),'The Beatles','Help',''),
+      sameAlbum(a('Help','Beatles, The'),'The Beatles','Help',''), sameAlbum(a('T','Simon & Garfunkel'),'Simon and Garfunkel','T',''), sameAlbum(a('!!!','A'),'A','???','')]}""")
+    check(r == [True, True, False, False, True, True, True, True, False], "regler for lik strekkode, artist og tittel", r)
+    q = []; pg.on("request", lambda x: q.append(x.url) if "barcode" in x.url else None)
+    go(pg, "#/skann"); pg.fill("#scanCode", "075992738729"); pg.click("#scanForm button"); wait_js(pg, "!!document.querySelector('#scanRes .panel')", 8000)
+    check(len(q) == 1 and "0075992738729" in q[0] and "OR" in q[0], "søker på strekkoden både med og uten 0 foran", q)
 
     print("\nFeil i nettleseren")
     check(not errs, "ingen JavaScript-feil", errs[:3])

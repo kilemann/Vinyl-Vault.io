@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
 <style>
-/* Vinyl Vault v1.18.1 – se CHANGELOG.md */
+/* Vinyl Vault v1.18.2 – se CHANGELOG.md */
 :root{
   --bg:#0b0d12; --bg2:#12151d;
   --glass:rgba(255,255,255,.055); --glass2:rgba(255,255,255,.09); --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.18);
@@ -414,6 +414,14 @@ body.ro .status{pointer-events:none}
 .sbadge.miss,.sbadge.new{color:var(--miss-ink);background:color-mix(in srgb,var(--miss) 16%,transparent)}
 .where{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted)}
 .where select{flex:1;min-width:0;padding:8px 10px;border-radius:10px;border:1px solid var(--line2);background:var(--field);color:var(--ink);font:inherit}
+/* --- forkast-spørsmål og konflikt --- */
+.discard{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.55)}
+.discard .dbox{width:min(360px,100%);padding:20px;border-radius:18px;background:var(--sheet);border:1px solid var(--line2);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.discard .dbox p{margin:6px 0 14px}
+.discard .acts{display:flex;gap:10px;flex-wrap:wrap;margin:0}
+.clashes{max-height:45vh;overflow:auto;margin:12px 0}
+.clash{padding:10px 0;border-bottom:1px solid var(--line);font-size:.92rem;overflow-wrap:anywhere}
+.clash span{color:var(--muted)}
 /* --- mangler info --- */
 details.gap{padding:0;overflow:hidden}
 details.gap>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;cursor:pointer;list-style:none}
@@ -557,11 +565,11 @@ html[data-skin="rainbow"] .glass{backdrop-filter:blur(10px);-webkit-backdrop-fil
 <script>
 "use strict";
 /* =====================================================================
-   Vinyl Vault v1.18.1
+   Vinyl Vault v1.18.2
    Én fil, ingen egen server. Samlingen ligger i collection.json i GitHub-repoet:
    alle kan lese den, men bare den som har en GitHub-nøkkel med skrivetilgang kan endre den.
    ===================================================================== */
-const APP_VERSION = "1.18.1";
+const APP_VERSION = "1.18.2";
 const STORE_KEY = "vinylVault.data.v1";      // v1.0.0: samlingen lå bare her (flyttes til GitHub ved opplåsing)
 const BACKUP_KEY = "vinylVault.backup.v1";
 const CACHE_KEY = "vinylVault.cache.v2";      // siste kjente samling, vises straks ved oppstart
@@ -887,6 +895,11 @@ const saveSync = () => ls.set(SYNC_KEY, JSON.stringify(sync));
 let loadState = "loading", loadError = "", syncState = "", syncMsg = "", changeNo = 0;
 
 const sameData = (x, y) => JSON.stringify([x.artists, x.folders || [], x.albums]) === JSON.stringify([y.artists, y.folders || [], y.albums]);   // samme samling (uten tidsstempel)
+/* samlingen slik den var ved siste synk (hører til én bestemt sha). Brukes til å se hvem som har endret hva når to enheter har lagret */
+const BASE_KEY = "vinylVault.base";
+const dataText = d => JSON.stringify({ artists: d.artists, folders: d.folders || [], albums: d.albums });
+function writeBase(text, sha){ if (!sha || !ls.set(BASE_KEY, JSON.stringify({ sha, text }))) ls.del(BASE_KEY); }
+function readBase(){ try{ const b = JSON.parse(ls.get(BASE_KEY) || "null"); return b && b.sha && b.sha === sync.sha ? validate(JSON.parse(b.text)) : null; }catch(e){ return null; } }
 function readCache(){ try{ const raw = ls.get(CACHE_KEY); return raw ? validate(JSON.parse(raw)) : null; }catch(e){ return null; } }
 function writeCache(){ if (!ls.set(CACHE_KEY, JSON.stringify(db))) toast("Klarte ikke å lagre på enheten (fullt lager?)"); }
 const fileText = d => JSON.stringify({ app: "Vinyl Vault", appVersion: APP_VERSION, updated: new Date().toISOString(), version: 1, artists: d.artists, folders: d.folders || [], albums: d.albums }, null, 2) + "\n";
@@ -956,16 +969,21 @@ async function load(){
     if (rem.fromPages && canEdit() && cached){   // GitHub svarte ikke: Pages-kopien kan være eldre enn det du har lagret her
       loadState = "ok"; toast("Fikk ikke kontakt med GitHub – viser lagret kopi"); refresh(); return;
     }
+    if (!canEdit() && sync.dirty && cached){   // låst med ulagrede endringer (f.eks. utløpt nøkkel): ikke overskriv dem
+      loadState = "ok"; toast("Du har ulagrede endringer på denne enheten. Lås opp for å lagre dem."); refresh(); return;
+    }
     if (canEdit() && sync.dirty && cached){
       // endringer på denne enheten ble ikke lastet opp sist
       if (rem.missing || !rem.sha || rem.sha === sync.sha){ loadState = "ok"; refresh(); save(); return; }
       // lagringen rakk å bli ferdig da appen ble lukket (svaret kom aldri fram): samme innhold på nettet, ingenting å spørre om
-      if (rem.data && sameData(rem.data, cached)){ db = rem.data; sync.sha = rem.sha; sync.dirty = false; saveSync(); writeCache(); loadState = "ok"; refresh(); return; }
-      const mine = await confirmBox("Ulagrede endringer", "Denne enheten har endringer som ikke ble lagret, og samlingen på nettet er endret siden. Vil du beholde endringene fra denne enheten?", "Behold mine", false, "Bruk den på nettet");
-      if (mine){ sync.sha = rem.sha; saveSync(); loadState = "ok"; refresh(); save(); return; }
+      if (rem.data && sameData(rem.data, cached)){ db = rem.data; sync.sha = rem.sha; sync.dirty = false; writeBase(dataText(db), rem.sha); saveSync(); writeCache(); loadState = "ok"; refresh(); return; }
+      loadState = "ok"; refresh();
+      while ($("#modal")) await sleep(800);
+      await mergeRemote(rem); refresh(); if (sync.dirty) save();
+      return;
     }
     if (rem.data) db = rem.data; else if (!cached) db = seed();
-    if (rem.sha) sync.sha = rem.sha;
+    if (rem.sha) { sync.sha = rem.sha; writeBase(dataText(db), rem.sha); }
     sync.dirty = false; saveSync(); writeCache(); loadState = "ok";
     if (canEdit() && rem.missing) save();                          // første lagring lager filen
   }catch(e){
@@ -994,8 +1012,10 @@ async function pushNow(){
   try{
     if (!sync.sha){
       const g = await fetch(`${API}/contents/${GH.path}?ref=${GH.branch}`, { headers: ghHeaders(), cache: "no-store" });
-      if (g.ok) sync.sha = (await g.json()).sha; else if (g.status !== 404) throw await httpErr(g);
+      if (g.ok) { await conflict(); return; }   // filen finnes, men vi vet ikke hvilken utgave vi bygger på: slå sammen
+      else if (g.status !== 404) throw await httpErr(g);
     }
+    const sent = dataText(db);
     const body = { message: "Oppdater samling (Vinyl Vault " + APP_VERSION + ")", content: b64encode(fileText(db)), branch: GH.branch };
     if (sync.sha) body.sha = sync.sha;
     const r = await fetch(`${API}/contents/${GH.path}`, { method: "PUT", headers: { ...ghHeaders(), "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -1004,7 +1024,7 @@ async function pushNow(){
       if (r.status === 409 || (r.status === 422 && /sha/i.test(e.msg))) { await conflict(); return; }
       throw e;
     }
-    sync.sha = (await r.json()).content.sha;
+    sync.sha = (await r.json()).content.sha; writeBase(sent, sync.sha);
     if (changeNo === n) sync.dirty = false; else pushAgain = true;
     saveSync(); setSync(sync.dirty ? "saving" : "ok");
   }catch(e){
@@ -1015,16 +1035,101 @@ async function pushNow(){
     if (pushAgain){ pushAgain = false; if (sync.dirty && canEdit()) pushNow(); }
   }
 }
+/* ---------- slå sammen to utgaver av samlingen ----------
+   base = siste felles utgave (kan mangle), mine = denne enheten, theirs = GitHub.
+   Felt som bare er endret ett sted, tas derfra. Er samme felt endret begge steder, gjelder prefer, og feltet meldes i clashes.
+   En plate som er slettet ett sted og endret et annet sted, beholdes. */
+const MERGE_GROUPS = {
+  artists: [["Navn", "name"], ["Notater", "notes"], ["", "mbid"]],
+  folders: [["Navn", "name"], ["Notater", "notes"]],
+  albums: [["Tittel", "title"], ["Plassering", "artistId", "folderId", "artistText"], ["Status", "owned", "wishlist"], ["Favoritt", "favorite"], ["År", "year"], ["Sjanger", "genre"], ["Cover", "cover"],
+    ["Trackliste", "tracks", "trackLen", "trackSide"], ["Pris", "price"], ["Kjøpsdato", "purchaseDate"], ["Tilstand", "condition"], ["Notater", "notes"], ["Singler", "singles"], ["", "rgid"], ["", "barcode"]],
+};
+function merge3(base, mine, theirs, prefer = "mine"){
+  const cp = d => validate(JSON.parse(dataText(d)));
+  mine = cp(mine); theirs = cp(theirs); base = base ? cp(base) : null;
+  const same = (x, y) => JSON.stringify(x) === JSON.stringify(y), byId = l => new Map(l.map(x => [x.id, x]));
+  const inBase = k => new Set(((base || {})[k] || []).map(x => x.id));
+  // samme artist, mappe eller plate lagt til på begge enheter: bruk én id
+  for (const [k, ref] of [["artists", "artistId"], ["folders", "folderId"]]) {
+    const b = inBase(k), have = byId(theirs[k]);
+    for (const x of mine[k]) if (!b.has(x.id) && !have.has(x.id)) {
+      const y = theirs[k].find(t => norm(t.name) === norm(x.name) && !mine[k].some(z => z.id === t.id));
+      if (y) { mine.albums.forEach(a => { if (a[ref] === x.id) a[ref] = y.id; }); x.id = y.id; }
+    }
+  }
+  { const b = inBase("albums"), mineIds = byId(mine.albums), theirIds = byId(theirs.albums);
+    for (const x of mine.albums) if (!b.has(x.id) && !theirIds.has(x.id)) {
+      const y = theirs.albums.find(t => !b.has(t.id) && !mineIds.has(t.id) && t.artistId === x.artistId && t.folderId === x.folderId && norm(t.artistText) === norm(x.artistText) && norm(t.title) === norm(x.title));
+      if (y) { mineIds.delete(x.id); x.id = y.id; mineIds.set(x.id, x); }
+    } }
+  const out = { version: 1 }, clashes = [];
+  for (const k of ["artists", "folders", "albums"]) {
+    const B = byId((base || {})[k] || []), M = byId(mine[k]), T = byId(theirs[k]), list = [];
+    const vals = (x, f) => f.map(n => x[n]), empty = v => v.every(x => x == null || x === "" || x === false || (Array.isArray(x) && !x.length));
+    const changed = (x, b) => MERGE_GROUPS[k].some(([, ...f]) => !same(vals(x, f), vals(b, f)));
+    for (const t of theirs[k]) {
+      const m = M.get(t.id), b = B.get(t.id);
+      if (!m) { if (!b || changed(t, b)) list.push(t); continue; }          // slettet her: bort, med mindre den er endret der
+      const o = { ...t };
+      for (const [label, ...f] of MERGE_GROUPS[k]) {
+        const vm = vals(m, f), vt = vals(t, f);
+        if (same(vm, vt)) continue;
+        let take;
+        if (b) { const vb = vals(b, f); take = same(vt, vb) ? "mine" : same(vm, vb) ? "theirs" : ""; }
+        else take = empty(vt) ? "mine" : empty(vm) ? "theirs" : "";
+        if (!take) { take = prefer; if (label) clashes.push({ k, name: k === "albums" ? t.title : t.name, label, mine: vm, theirs: vt }); }
+        if (take === "mine") f.forEach(n => o[n] = m[n]);
+      }
+      list.push(o);
+    }
+    for (const m of mine[k]) if (!T.has(m.id)) { const b = B.get(m.id); if (!b || changed(m, b)) list.push(m); }
+    out[k] = list;
+  }
+  // en plate som beholdes, trenger artisten eller mappen sin
+  for (const a of out.albums) for (const [k, id] of [["folders", a.folderId], ["artists", a.folderId ? "" : a.artistId]])
+    if (id && !out[k].some(x => x.id === id)) { const x = [theirs, mine, base].map(d => d && d[k].find(y => y.id === id)).find(Boolean); if (x) out[k].push(x); }
+  return { db: validate(out), clashes };
+}
+function clashText(c, side){
+  const v = c[side];
+  if (c.label === "Status") return v[0] ? "Eier" : v[1] ? "På ønskelisten" : "Mangler";
+  if (c.label === "Favoritt") return v[0] ? "Ja" : "Nei";
+  if (c.label === "Trackliste") return v[0].length + " spor";
+  if (c.label === "Singler") return (v[0] || []).length + " singler";
+  if (c.label === "Plassering") return v[1] ? "📁 mappe" : "Artist";
+  if (c.label === "Cover") return !v[0] ? "(tomt)" : MYCOVER_RE.test(v[0]) ? "Eget bilde" : "Bilde fra nettet";
+  const t = String(v[0] ?? ""); return t ? (t.length > 60 ? t.slice(0, 60) + "…" : t) : "(tomt)";
+}
+function clashDialog(list){
+  return new Promise(res => {
+    openModal(`<h2>Endret på to enheter</h2>
+      <p class="muted">Alt annet er slått sammen. Dette er endret både her og på en annen enhet. Hva skal gjelde?</p>
+      <div class="clashes">${list.slice(0, 30).map(c => `<div class="clash"><b>${esc(c.name)}</b> · ${esc(c.label)}<div><span>Her:</span> ${esc(clashText(c, "mine"))}</div><div><span>Der:</span> ${esc(clashText(c, "theirs"))}</div></div>`).join("")}
+      ${list.length > 30 ? `<p class="muted">… og ${list.length - 30} til</p>` : ""}</div>
+      <div class="acts"><button class="btn" data-pick="theirs">Bruk den andre enheten</button><button class="btn pri" data-pick="mine">Bruk denne enheten</button></div>`,
+      (m, close) => m.addEventListener("click", e => { const b = e.target.closest("[data-pick]"); if (b) { close(); res(b.dataset.pick); } }), { locked: true });
+  });
+}
+/* slår det som ligger på GitHub sammen med det som er her. Etterpå er sync.dirty sann hvis noe må lagres */
+async function mergeRemote(rem){
+  const base = readBase();
+  let m = merge3(base, db, rem.data);
+  if (m.clashes.length) { const pick = await clashDialog(m.clashes); m = merge3(base, db, rem.data, pick); }
+  db = m.db; sync.sha = rem.sha; writeBase(dataText(rem.data), rem.sha);
+  sync.dirty = !sameData(db, validate(JSON.parse(dataText(rem.data)))); saveSync(); writeCache();
+  toast("Endringer fra en annen enhet er slått sammen med dine");
+}
 /* GitHub har en nyere versjon enn den denne enheten bygde på */
 async function conflict(){
   let rem;
   try{ rem = await fetchRemote(); }catch(e){ setSync("error", e.message); return; }
   while ($("#modal")) await sleep(800);   // ikke bytt ut et skjema du holder på med
-  const mine = await confirmBox("Samlingen er endret et annet sted", "Det er lagret en nyere versjon fra en annen enhet. Vil du overskrive den med det du har her?", "Overskriv", false, "Bruk den nyeste");
-  sync.sha = rem.sha;
-  if (mine) { saveSync(); pushAgain = true; return; }
-  if (rem.data) db = rem.data;
-  sync.dirty = false; saveSync(); writeCache(); setSync("ok"); refresh();
+  if (rem.missing) { sync.sha = null; saveSync(); pushAgain = true; return; }
+  if (!rem.sha || !rem.data) { setSync("error", "Fikk ikke hentet den nyeste samlingen fra GitHub"); return; }   // Pages-kopien kan være gammel
+  await mergeRemote(rem);
+  if (sync.dirty) pushAgain = true; else setSync("ok");
+  bgRefresh();
 }
 function setSync(state, msg = ""){ syncState = state; syncMsg = msg; drawLock(); }
 
@@ -1082,8 +1187,12 @@ function unlockForm(){
 async function afterUnlock(){
   let rem;
   try{ rem = await fetchRemote(); }catch(e){ if (e.auth) return lockOut(e.message); toast(e.message); return; }
+  if (sync.dirty && rem.data && rem.sha){   // nøkkelen gikk ut før alt var lagret: ta vare på endringene
+    await mergeRemote(rem); refresh(); if (sync.dirty) save(); else setSync("ok");
+    return;
+  }
   sync.sha = rem.sha; sync.dirty = false; saveSync();
-  if (rem.data) db = rem.data;
+  if (rem.data) { db = rem.data; writeBase(dataText(db), rem.sha); }
   // samling fra v1.0.0 som bare lå på denne enheten
   let legacy = null; try{ const raw = ls.get(STORE_KEY); legacy = raw ? validate(JSON.parse(raw)) : null; }catch(e){}
   if (legacy){
@@ -2047,21 +2156,51 @@ function exportJson(){
 /* =====================================================================
    6–8. SKJEMAER (ny/rediger artist og album)
    ===================================================================== */
-let modalCleanup = null;
-function openModal(html, onMount){
+let modalCleanup = null, modalTry = null, ownBack = false;
+const isModalEntry = () => !!(history.state && history.state.modal);
+/* opt.locked: kan bare lukkes med et valg. Skjemaer (form.form, ikke nøkkelskjemaet) spør før utfylt tekst forkastes. */
+function openModal(html, onMount, opt = {}){
   const root = $("#modalRoot");
   if (modalCleanup) modalCleanup();
   root.innerHTML = `<div class="modal" id="modal"><div class="sheet" role="dialog" aria-modal="true">${html}</div></div>`;
   const m = $("#modal"), prev = document.activeElement;
-  const cleanup = () => { document.removeEventListener("keydown", onKey); if (modalCleanup === cleanup) modalCleanup = null; };
+  const cleanup = () => { document.removeEventListener("keydown", onKey); if (modalCleanup === cleanup) { modalCleanup = null; modalTry = null; } };
   const close = () => { cleanup(); root.innerHTML = ""; prev && prev.focus && document.contains(prev) && prev.focus(); };
-  const onKey = e => { if (e.key === "Escape") close(); };
-  m.addEventListener("click", e => { if (e.target === m || e.target.closest("[data-close]")) close(); });
-  document.addEventListener("keydown", onKey); modalCleanup = cleanup;
+  const form = m.querySelector("form.form:not(#tf)"), state = () => form ? JSON.stringify([...form.elements].map(x => x.type === "checkbox" || x.type === "radio" ? x.checked : x.value)) : "";
+  let start = "";
+  const ask = on => {
+    m.querySelector(".discard")?.remove(); if (!on) return;
+    const d = document.createElement("div"); d.className = "discard";
+    d.innerHTML = `<div class="dbox" role="alertdialog" aria-label="Forkaste endringene?"><b>Forkaste endringene?</b><p class="muted">Det du har fylt ut, er ikke lagret.</p>
+      <div class="acts"><button type="button" class="btn danger" data-dis="yes">Forkast</button><button type="button" class="btn pri" data-dis="no">Fortsett å redigere</button></div></div>`;
+    d.addEventListener("click", e => { e.stopPropagation(); const b = e.target.closest("[data-dis]"); if (b) b.dataset.dis === "yes" ? close() : ask(false); });
+    m.appendChild(d); d.querySelector("[data-dis=no]").focus();
+  };
+  /* prøver å lukke: true = lukket */
+  const tryClose = () => {
+    if (opt.locked) return false;
+    if (m.querySelector(".discard")) { ask(false); return false; }
+    if (form && state() !== start) { ask(true); return false; }
+    close(); return true;
+  };
+  const onKey = e => { if (e.key === "Escape") tryClose(); };
+  m.addEventListener("click", e => { if (e.target === m || e.target.closest("[data-close]")) tryClose(); });
+  document.addEventListener("keydown", onKey); modalCleanup = cleanup; modalTry = tryClose;
   onMount && onMount(m, close);
+  start = state();
+  if (!isModalEntry()) history.pushState({ modal: 1 }, "");   // så tilbakeknappen lukker vinduet i stedet for å bytte side
   const f = m.querySelector("input:not([type=hidden]):not([type=radio]):not([type=checkbox]),select,textarea"); f && setTimeout(() => f.focus(), 60);
   return close;
 }
+/* lukkes vinduet på annen måte enn med tilbakeknappen, fjernes det ekstra steget i historikken */
+new MutationObserver(() => setTimeout(() => { if (!$("#modal") && isModalEntry() && !ownBack) { ownBack = true; history.back(); } })).observe($("#modalRoot"), { childList: true });
+addEventListener("popstate", () => {
+  const m = $("#modal"), entry = isModalEntry();
+  if (ownBack) { ownBack = false; if (m && !entry) history.pushState({ modal: 1 }, ""); return; }
+  if (m && !entry) { if (modalTry && !modalTry()) history.pushState({ modal: 1 }, ""); return; }
+  if (!m && entry) { ownBack = true; history.back(); }          // hopper over et gammelt vindu-steg
+});
+if (isModalEntry()) history.replaceState(null, "");
 function confirmBox(title, text, okText = "Slett", danger = true, cancelText = "Avbryt"){
   return new Promise(res => {
     let done = false;
@@ -2626,12 +2765,20 @@ function albumForm(id, presetArtist, presetFolder, presetText){
    ===================================================================== */
 let stopCam = null;
 const barcodeNorm = s => String(s || "").replace(/\D/g, "");
+/* 12-sifret UPC og samme kode som 13-sifret EAN (0 foran) er samme strekkode */
+const barcodeForms = c => c.length === 12 ? [c, "0" + c] : c.length === 13 && c[0] === "0" ? [c, c.slice(1)] : [c];
+const sameBarcode = (x, y) => !!x && !!y && barcodeForms(x).includes(y);
 const okBarcode = s => /^\d{8,14}$/.test(s);
+/* «The Beatles», «Beatles» og «Beatles, The» er samme artist, og «&» er det samme som «and» */
+const artKey = n => { const t = norm(n).trim(); return sortName(t.replace(/,\s*the$/, "")).replace(/&/g, " and ").replace(/[^\p{L}\p{N}]+/gu, "") || t || "?"; };
+/* parentes som bare beskriver utgaven (remaster, deluxe …) teller ikke. Andre, som (Live), gjør det til en annen plate */
+const EDITION_RE = /remaster|deluxe|edition|anniversary|reissue|expanded|bonus|mono|stereo|vinyl|\blp\b|utgave|nyutgivelse/;
+const titleKey = t => { const n = norm(t).trim(); return n.replace(/\(.*?\)|\[.*?\]/g, x => EDITION_RE.test(x) ? "" : x).replace(/[^\p{L}\p{N}]+/gu, "") || n; };
 /* samme plate: samme MusicBrainz-gruppe, eller samme artist og tittel */
 function sameAlbum(x, artistName, title, rgid){
   if (rgid && x.rgid === rgid) return true;
-  const t = tnorm(title) || norm(title);
-  return !!t && (tnorm(x.title) || norm(x.title)) === t && akey(albArtist(x)) === akey(artistName);
+  const t = titleKey(title);
+  return !!t && titleKey(x.title) === t && artKey(albArtist(x)) === artKey(artistName);
 }
 const findAlbum = (artistName, title, rgid, skipId) => db.albums.find(x => x.id !== skipId && sameAlbum(x, artistName, title, rgid));
 function viewScan(){
@@ -2697,11 +2844,11 @@ function barcodeHits(j){
 async function lookupBarcode(code){
   const R = $("#scanRes"); if (!R) return;
   if (!okBarcode(code)) { R.innerHTML = '<p style="color:var(--miss)">En strekkode har 8–14 siffer. Sjekk tallene og prøv igjen.</p>'; return; }
-  const local = db.albums.find(a => a.barcode === code);
+  const local = db.albums.find(a => sameBarcode(a.barcode, code));
   if (local) { R.innerHTML = scanCard({ rgid: local.rgid, title: local.title, artist: albArtist(local), edition: "" }, code); bindScan(R, code, []); return; }
   R.innerHTML = `<p class="muted"><span class="spin"></span>Slår opp ${esc(code)} i MusicBrainz …</p>`;
   let hits;
-  try{ hits = barcodeHits(await mb(`/release?query=${encodeURIComponent("barcode:" + code)}&limit=10`)); }
+  try{ hits = barcodeHits(await mb(`/release?query=${encodeURIComponent(barcodeForms(code).map(c => "barcode:" + c).join(" OR "))}&limit=10`)); }
   catch(e){ if (document.contains(R)) R.innerHTML = `<p style="color:var(--miss)">${esc(e.message)}</p>`; return; }
   if (!document.contains(R)) return;
   if (!hits.length) { R.innerHTML = `<div class="panel glass"><p style="margin:0">Fant ingen plate med strekkode <b>${esc(code)}</b> i MusicBrainz.</p><p class="muted" style="margin:8px 0 0;font-size:.85rem">Søk på artist og tittel under Samling, eller legg den inn for hånd.</p></div>`; return; }
@@ -2713,7 +2860,7 @@ function scanCard(h, code){
   const cov = a ? `<div class="thumb">${coverHtml(a)}</div>` : `<div class="thumb"><img src="${caaCover(h.rgid).replace("-500", "-250")}" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></div>`;
   const st = !a ? '<span class="sbadge new">Ikke i samlingen</span>' : a.owned ? '<span class="sbadge own">✅ Du eier denne</span>' : a.wishlist ? '<span class="sbadge wish">⭐ På ønskelisten</span>' : '<span class="sbadge miss">Mangler</span>';
   const folders = db.folders.slice().sort((x, y) => byName(x.name, y.name));
-  const known = !a && (db.artists.find(x => x.mbid && x.mbid === h.artistMbid) || db.artists.find(x => norm(x.name) === norm(h.artist)));
+  const known = !a && (db.artists.find(x => x.mbid && x.mbid === h.artistMbid) || db.artists.find(x => artKey(x.name) === artKey(h.artist)));
   const where = a ? "" : `<label class="where edit-only">Legg under <select data-where>
       <option value="${known ? "a:" + known.id : "new"}">${known ? "🎤 " + esc(known.name) : "🎤 Ny artist: " + esc(h.artist || "Ukjent")}</option>
       ${folders.map(f => `<option value="f:${f.id}">📁 ${esc(f.name)}</option>`).join("")}</select></label>`;
@@ -2749,7 +2896,7 @@ function bindScan(R, code, hits){
     const sec = (g["secondary-types"] || []).map(x => String(x).toLowerCase());
     const x = { rgid: h.rgid, title: g.title || h.title, artist: h.artist, artistMbid: h.artistMbid, year: parseInt(String(g["first-release-date"] || "").slice(0, 4)) || null, live: sec.includes("live") };
     if (!artistId && !folderId) {
-      const ex = db.artists.find(y => norm(y.name) === norm(h.artist));
+      const ex = db.artists.find(y => artKey(y.name) === artKey(h.artist));
       if (ex) artistId = ex.id; else { const n = { id: uid(), name: h.artist || "Ukjent artist", notes: "", mbid: /^[0-9a-f-]{36}$/.test(h.artistMbid) ? h.artistMbid : "" }; db.artists.push(n); artistId = n.id; }
     }
     const a = blankAlbum({ artistId, folderId, artistText, title: x.title, year: x.year, owned: own, wishlist: !own, purchaseDate: own ? today() : "", barcode: code });
@@ -2928,6 +3075,7 @@ function toast(msg, undo){
 /* oppdater hvis samlingen endres i en annen fane */
 addEventListener("storage", e => {
   if (e.key === CACHE_KEY) { const d = readCache(); if (d) { db = d; bgRefresh(); } }
+  if (e.key === SYNC_KEY) { try{ const x = JSON.parse(e.newValue || "{}"); if (x.sha) sync.sha = x.sha; }catch(err){} }   // en annen fane har lagret
   if (e.key === TOKEN_KEY) { token = ls.get(TOKEN_KEY) || ""; drawLock(); bgRefresh(); }
 });
 /* lagre med en gang hvis appen lukkes eller legges i bakgrunnen */
@@ -2957,7 +3105,7 @@ function openInfo(){
     <p>«🧩 Mangler info» under Mer viser hvilke av platene du eier som mangler cover, trackliste, spilletid, sider, pris, dato eller tilstand.</p>
     <p>Under Mer → Utseende velger du skinn: Mørk, Vinyl, Lys, Neon eller Rainbow. Valget huskes på enheten.</p>
     <h3>Versjoner</h3>
-    <div class="vlog"><b>v1.18.1</b><span>«Mangler info» gjelder bare plater du eier, uten MusicBrainz-kobling som punkt.</span><b>v1.18.0</b><span>«Har jeg denne?» med strekkode, varsel om dobbel plate og oversikt over plater som mangler info.</span><b>v1.17.0</b><span>Fem skinn: Mørk, Vinyl, Lys, Neon og Rainbow. Velg under Mer → Utseende.</span><b>v1.16.0</b><span>Eget coverbilde: last opp et bilde fra mobil eller PC med «📷 Eget cover» på albumsiden.</span><b>v1.15.1</b><span>Rettet diagramfeil på oversikten. Samlingen kan nå bli større enn 1 MB.</span><b>v1.15.0</b><span>Wikipedia-lenke til artisten på artistsiden.</span><b>v1.14.0</b><span>Wikipedia-lenken åpner engelsk artikkel, ellers norsk, direkte.</span><b>v1.13.0</b><span>Wikipedia-lenke under tracklisten i stedet for Google-søk.</span><b>v1.12.0</b><span>Navn, versjon og info-knapp øverst til venstre, som i de andre appene.</span><b>v1.11.1</b><span>Rettinger: tekst du skriver forsvinner ikke ved oppdatering, bedre valg av vinylutgave, innholdspolicy.</span><b>v1.11.0</b><span>Ny layout på albumsiden for PC og nettbrett.</span><b>v1.10.0</b><span>Singler fra albumet vises på albumsiden.</span><b>v1.9.0</b><span>«Hent info» oppdaterer tittel, år, sjanger, cover og trackliste.</span><b>v1.8.0</b><span>Mapper: artister med flere plater samles i en stabel.</span><b>v1.7.0</b><span>Artister vises før mappene.</span><b>v1.6.0</b><span>Statistikk bare for artister med minst 2 plater.</span><b>v1.5.0</b><span>Lagrer til GitHub 1 minutt etter siste endring.</span><b>v1.4.0</b><span>Coverbilder lagres i repoet.</span><b>v1.3.0</b><span>Mindre cover i rutenett og lister.</span><b>v1.2.0</b><span>Henter album automatisk fra MusicBrainz for nye artister.</span><b>v1.1.0</b><span>Samlingen ligger i GitHub, lik for alle.</span><b>v1.0.0</b><span>Første versjon.</span></div></div>`);
+    <div class="vlog"><b>v1.18.2</b><span>Endringer fra flere enheter slås sammen. Skjemaer spør før de forkastes, og tilbakeknappen lukker dem. Sikrere strekkodesøk og dobbeltvarsel.</span><b>v1.18.1</b><span>«Mangler info» gjelder bare plater du eier, uten MusicBrainz-kobling som punkt.</span><b>v1.18.0</b><span>«Har jeg denne?» med strekkode, varsel om dobbel plate og oversikt over plater som mangler info.</span><b>v1.17.0</b><span>Fem skinn: Mørk, Vinyl, Lys, Neon og Rainbow. Velg under Mer → Utseende.</span><b>v1.16.0</b><span>Eget coverbilde: last opp et bilde fra mobil eller PC med «📷 Eget cover» på albumsiden.</span><b>v1.15.1</b><span>Rettet diagramfeil på oversikten. Samlingen kan nå bli større enn 1 MB.</span><b>v1.15.0</b><span>Wikipedia-lenke til artisten på artistsiden.</span><b>v1.14.0</b><span>Wikipedia-lenken åpner engelsk artikkel, ellers norsk, direkte.</span><b>v1.13.0</b><span>Wikipedia-lenke under tracklisten i stedet for Google-søk.</span><b>v1.12.0</b><span>Navn, versjon og info-knapp øverst til venstre, som i de andre appene.</span><b>v1.11.1</b><span>Rettinger: tekst du skriver forsvinner ikke ved oppdatering, bedre valg av vinylutgave, innholdspolicy.</span><b>v1.11.0</b><span>Ny layout på albumsiden for PC og nettbrett.</span><b>v1.10.0</b><span>Singler fra albumet vises på albumsiden.</span><b>v1.9.0</b><span>«Hent info» oppdaterer tittel, år, sjanger, cover og trackliste.</span><b>v1.8.0</b><span>Mapper: artister med flere plater samles i en stabel.</span><b>v1.7.0</b><span>Artister vises før mappene.</span><b>v1.6.0</b><span>Statistikk bare for artister med minst 2 plater.</span><b>v1.5.0</b><span>Lagrer til GitHub 1 minutt etter siste endring.</span><b>v1.4.0</b><span>Coverbilder lagres i repoet.</span><b>v1.3.0</b><span>Mindre cover i rutenett og lister.</span><b>v1.2.0</b><span>Henter album automatisk fra MusicBrainz for nye artister.</span><b>v1.1.0</b><span>Samlingen ligger i GitHub, lik for alle.</span><b>v1.0.0</b><span>Første versjon.</span></div></div>`);
 }
 document.addEventListener("click", e => {
   const sk = e.target.closest("button[data-skin]");

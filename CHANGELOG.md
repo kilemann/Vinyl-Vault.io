@@ -1,5 +1,14 @@
 # Endringslogg – Vinyl Vault
 
+## 1.18.2 – 2026-12-22
+Rettinger:
+- **Endringer fra to enheter slås sammen.** Appen husker samlingen fra siste synk og ser hva som er endret hvor, felt for felt. Den spør bare når samme felt på samme plate er endret begge steder. En plate som er slettet ett sted og endret et annet sted, beholdes. Før måtte du velge én enhet, og endringene fra den andre gikk tapt.
+- Går GitHub-nøkkelen ut mens noe er ulagret, blir endringene liggende på enheten og slås sammen når du låser opp igjen.
+- **Utfylte skjemaer spør «Forkaste endringene?»** ved klikk utenfor, Escape, Avbryt og tilbakeknappen.
+- **Tilbakeknappen lukker vinduet** som er åpent, i stedet for å bytte side bak det.
+- **Strekkode:** 12-sifret kode og samme kode med 0 foran (13 siffer) regnes som like, både i samlingen og i søket hos MusicBrainz.
+- **Varsel om dobbel plate:** «The Beatles», «Beatles» og «Beatles, The» regnes som samme artist, og «&» som «and». (Live) og lignende regnes som en egen plate, mens (Remastered), (Deluxe Edition) og lignende ikke gjør det.
+
 ## 1.18.1 – 2026-12-13
 - «🧩 Mangler info» gjelder nå bare plater du eier. Plater på ønskelisten og plater du mangler er ikke med, og telles ikke i prosenten.
 - «Hent spilletid og sider» på den siden henter bare for plater du eier.
