@@ -1,5 +1,14 @@
 # Endringslogg – Vinyl Vault
 
+## 1.19.0 – 2026-12-22
+- **📲 Installerbar app:** manifest og ikoner, så appen kan legges på startskjermen og åpnes i fullskjerm. «Installer appen» vises under Mer når nettleseren tilbyr det. Snarveier til «Har jeg denne?» og ønskelisten.
+- **Uten nett:** etter første besøk åpner appen uten nett, med samlingen slik den var sist, og diagrammer. Siden hentes alltid fra nettet først, så nye versjoner kommer som før. Er nettet tregt, brukes kopien etter 4 sekunder. Endringer gjort uten nett lagres når nettet er tilbake.
+- **📚 Skann hylla** (under Mer, i redigeringsmodus): kameraet står på mens du skanner platene én etter én. Appen kobler strekkoden til riktig plate du eier og lagrer utgaven (format, land, år, plateselskap, katalognummer). Mangler platen sider eller spilletid, fylles hullene fra akkurat den utgaven når sporene stemmer. Plater som ikke kjennes igjen, kan velges fra en liste. Hver kobling kan angres.
+- **Utgave og strekkode** er nye felt på platen. De vises på albumsiden og kan skrives inn for hånd, også på eldre plater uten strekkode. «Har jeg denne?» lagrer også utgaven.
+- **Innkjøp** på oversikten: plater kjøpt og kroner brukt, per år eller de siste 12 månedene.
+- Rettet: «Lagre nå» og lagringsstatusen dekket (i)-knappen på mobil. De er kortere på smal skjerm. Diagrammene bruker norsk tusenskille.
+- **🏷️ Rydd sjangre** (under Mer): gi en sjanger nytt navn, eller slå sammen flere, med angre.
+
 ## 1.18.2 – 2026-12-22
 Rettinger:
 - **Endringer fra to enheter slås sammen.** Appen husker samlingen fra siste synk og ser hva som er endret hvor, felt for felt. Den spør bare når samme felt på samme plate er endret begge steder. En plate som er slettet ett sted og endret et annet sted, beholdes. Før måtte du velge én enhet, og endringene fra den andre gikk tapt.

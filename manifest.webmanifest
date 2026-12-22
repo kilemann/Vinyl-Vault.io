@@ -1,0 +1,21 @@
+{
+  "name": "Vinyl Vault",
+  "short_name": "Vinyl Vault",
+  "description": "Oversikt over vinylsamlingen: hva du eier, hva du mangler og hvor komplett hver artist er.",
+  "lang": "no",
+  "id": "/Vinyl-Vault.io/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0d12",
+  "theme_color": "#0b0d12",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Har jeg denne?", "url": "./#/skann", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Ønskeliste", "url": "./#/onsker", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

@@ -1,5 +1,5 @@
 # Vinyl Vault
-Oversikt over vinylsamlingen: eide og manglende plater, hvor komplett hver artist er. Én HTML-fil (`index.html`) med `sw.js`.
+Oversikt over vinylsamlingen: eide og manglende plater, hvor komplett hver artist er. Én HTML-fil (`index.html`) med `sw.js` (uten nett + bildebuffer), `manifest.webmanifest` og `icons/`.
 Nettside: https://kilemann.github.io/Vinyl-Vault.io/
 
 ## Regler for alt arbeid i dette repoet

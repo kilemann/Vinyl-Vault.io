@@ -1,4 +1,4 @@
-# Vinyl Vault v1.18.2
+# Vinyl Vault v1.19.0
 Oversikt over vinylsamlingen: hvilke plater du eier, hvilke du mangler og hvor komplett samlingen er per artist.
 
 Åpne: https://kilemann.github.io/Vinyl-Vault.io/

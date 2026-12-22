@@ -26,7 +26,8 @@ def check(ok, name, info=""):
 
 # ---------- testdata og server ----------
 work = tempfile.mkdtemp(prefix="vinylvault-test-")
-for f in ["index.html", "sw.js", "collection.json"]: shutil.copy(os.path.join(ROOT, f), work)
+for f in ["index.html", "sw.js", "collection.json", "manifest.webmanifest"]: shutil.copy(os.path.join(ROOT, f), work)
+shutil.copytree(os.path.join(ROOT, "icons"), os.path.join(work, "icons"))
 os.makedirs(os.path.join(work, "covers"))
 if os.path.exists(os.path.join(ROOT, "covers", "index.json")): shutil.copy(os.path.join(ROOT, "covers", "index.json"), os.path.join(work, "covers"))
 os.makedirs(os.path.join(work, "vendor"))
@@ -64,7 +65,7 @@ def mbh(route, req):
     path = u.path.replace("/ws/2", "")
     if path == "/release" and "query" in q:
         if q["query"][0] == "barcode:" + CODE:
-            return J({"releases": [{"id": "rel-1", "title": "Testplate", "date": "1985-05-13", "country": "GB",
+            return J({"releases": [{"id": "cccccccc-1111-2222-3333-444444444444", "title": "Testplate", "date": "1985-05-13", "country": "GB",
                 "release-group": {"id": RG_NEW, "title": "Testplate", "primary-type": "Album"},
                 "artist-credit": [{"name": "Testband", "artist": {"id": "bbbbbbbb-1111-2222-3333-444444444444", "name": "Testband"}}],
                 "media": [{"format": "12\" Vinyl"}], "label-info": [{"catalog-number": "TB 1", "label": {"name": "Testlabel"}}]}]})
@@ -72,6 +73,8 @@ def mbh(route, req):
     if path == "/release" and "release-group" in q:
         return J({"release-count": 1, "releases": [{"id": "rel-1", "date": "1985", "media": [{"format": "12\" Vinyl", "track-count": 3, "tracks": [
             {"number": "A1", "title": "Første", "length": 200000}, {"number": "A2", "title": "Andre", "length": 150000}, {"number": "B1", "title": "Tredje", "length": 240000}]}]}]})
+    if path == "/release/cccccccc-1111-2222-3333-444444444444":
+        return J({"media": [{"format": "12\" Vinyl", "tracks": [{"number": "A1", "title": "Første", "length": 200000}, {"number": "A2", "title": "Andre", "length": 150000}, {"number": "B1", "title": "Tredje", "length": 240000}]}]})
     if path.startswith("/release-group/"):
         return J({"id": RG_NEW, "title": "Testplate", "first-release-date": "1985-05-13", "secondary-types": [], "relations": []})
     if path.startswith("/artist/"): return J({"genres": [{"name": "rock", "count": 3}], "relations": []})
@@ -124,7 +127,7 @@ with sync_playwright() as p:
     for vp, tag in [({"width": 390, "height": 844}, "mobil"), ({"width": 1366, "height": 900}, "PC")]:
         c2, p2 = page(b, vp)
         ids = p2.evaluate("({ar:db.artists[0].id, al:db.albums.find(a=>a.owned&&a.artistId).id, fo:(db.folders[0]||{}).id||''})")
-        routes = ["#/", "#/artister", "#/artist/" + ids["ar"], "#/album/" + ids["al"], "#/samling", "#/mangler", "#/onsker", "#/favoritter", "#/mer", "#/data", "#/skann", "#/info", "#/finnesikke", "#/album/%E0%A4%A"]
+        routes = ["#/", "#/artister", "#/artist/" + ids["ar"], "#/album/" + ids["al"], "#/samling", "#/mangler", "#/onsker", "#/favoritter", "#/mer", "#/data", "#/skann", "#/info", "#/hylla", "#/sjangre", "#/finnesikke", "#/album/%E0%A4%A"]
         if ids["fo"]: routes.append("#/mappe/" + ids["fo"])
         wide = []
         for sk in ["dark", "vinyl", "light", "neon", "rainbow"]:
@@ -326,6 +329,73 @@ with sync_playwright() as p:
     q = []; pg.on("request", lambda x: q.append(x.url) if "barcode" in x.url else None)
     go(pg, "#/skann"); pg.fill("#scanCode", "075992738729"); pg.click("#scanForm button"); wait_js(pg, "!!document.querySelector('#scanRes .panel')", 8000)
     check(len(q) == 1 and "0075992738729" in q[0] and "OR" in q[0], "søker på strekkoden både med og uten 0 foran", q)
+
+    print("\nSkann hylla og utgave")
+    pg.evaluate("""()=>{db.artists.push({id:'tb',name:'The Testband',notes:'',mbid:''}); db.albums.push(blankAlbum({id:'t1',artistId:'tb',title:'Testplate',owned:true,price:1,tracks:['FØRSTE','Andre','Tredje'],trackLen:[111,null,null]})); save()}""")
+    go(pg, "#/hylla")
+    n1 = pg.evaluate("shelfDone()"); pg.fill("#scanCode", CODE); pg.click("#scanForm button"); wait_js(pg, "(shelf[0]&&shelf[0].note||'').includes('fylt ut')", 9000)
+    a = pg.evaluate("album('t1')")
+    check(a["barcode"] == CODE and "Testlabel" in a["edition"] and "TB 1" in a["edition"] and a["relid"], "strekkode og utgave lagres på riktig eid plate (The Testband = Testband)")
+    check(a["tracks"][0] == "FØRSTE" and a["trackLen"] == [111, 150, 240] and a["trackSide"] == ["A", "A", "B"], "hull i spilletid og sider fylles, egne titler og tider beholdes", a)
+    check(f"{n1 + 1} av" in pg.inner_text("#shelfN"), "telleren oppdateres")
+    pg.click("[data-sh=undo]"); a = pg.evaluate("album('t1')")
+    check(a["barcode"] == "" and a["edition"] == "" and a["trackLen"] == [111, None, None], "angre tar bort strekkode, utgave og utfylte spor")
+    pg.select_option("[data-link]", "t1"); wait_js(pg, "album('t1').barcode!==''", 4000); check(True, "platen kan velges for hånd")
+    pg.evaluate("shelf.length=0; album('t1').barcode='12345670'"); go(pg, "#/samling"); go(pg, "#/hylla")
+    pg.fill("#scanCode", CODE); pg.click("#scanForm button"); wait_js(pg, "shelf[0].st==='had'", 8000); check("annen strekkode" in pg.inner_text("#shelfList") and pg.evaluate("album('t1').barcode") == "12345670", "annen utgave av en plate du eier overskriver ikke strekkoden")
+    pg.evaluate("shelf.length=0; album('t1').barcode=''; album('t1').owned=false; album('t1').wishlist=true"); pg.evaluate("drawShelf()")
+    pg.fill("#scanCode", CODE); pg.click("#scanForm button"); wait_js(pg, "shelf[0].st==='ask'", 8000); pg.click("[data-sh=own]"); a = pg.evaluate("album('t1')")
+    check(a["owned"] and not a["wishlist"] and a["purchaseDate"], "plate på ønskelisten kan merkes som eid")
+    pg.evaluate("shelf.length=0; db.albums=db.albums.filter(a=>a.id!=='t1'); db.artists=db.artists.filter(a=>a.id!=='tb'); save(); drawShelf()")
+    pg.fill("#scanCode", CODE); pg.click("#scanForm button"); wait_js(pg, "shelf[0].st==='ask'", 8000); pg.click("[data-sh=new]"); wait_js(pg, "location.hash==='#/skann'&&!!document.querySelector('#scanRes .scancard')", 9000)
+    check("Testplate" in pg.inner_text("#scanRes"), "ukjent plate går videre til «Har jeg denne?»")
+    c5, p5 = page(b, {"width": 390, "height": 844}, extra=STUB_BC); go(p5, "#/hylla"); p5.click("#scanStart"); p5.wait_for_timeout(600)
+    for c in ["12345670", "96385074"]: p5.evaluate(f"window.__bc='{c}'"); p5.wait_for_timeout(700)
+    p5.evaluate("bgRefresh()"); p5.wait_for_timeout(300)
+    check(p5.evaluate("shelf.length") == 2 and p5.evaluate("!!stopCam"), "kameraet står på og leser flere plater etter hverandre")
+    p5.click("#scanStart"); p5.wait_for_timeout(200); check(p5.evaluate("stopCam===null") and "Start" in p5.inner_text("#scanStart"), "kameraet stoppes med knappen")
+    p5.evaluate("window.__bc=''"); p5.click("#scanStart"); p5.wait_for_timeout(500); check(p5.evaluate("!!stopCam"), "og kan startes igjen"); c5.close()
+    pg.evaluate("albumForm(db.albums[0].id)"); pg.fill("#fEdition", "LP · UK · 1973 · Harvest"); pg.fill("#fBarcode", "12"); pg.click("button[form=alf]"); pg.wait_for_timeout(200)
+    check(pg.locator("#modal").count() == 1, "ugyldig strekkode stoppes i skjemaet"); pg.fill("#fBarcode", "5 099902-987729"); pg.click("button[form=alf]"); pg.wait_for_timeout(300)
+    check(pg.evaluate("[db.albums[0].edition,db.albums[0].barcode]") == ["LP · UK · 1973 · Harvest", CODE], "utgave og strekkode kan skrives inn for hånd")
+    go(pg, "#/album/" + pg.evaluate("db.albums[0].id")); check("Harvest" in pg.inner_text(".facts") and CODE in pg.inner_text(".facts"), "utgaven vises på albumsiden")
+    pg.evaluate("Object.assign(db.albums[0],{edition:'',barcode:''}); save()")
+
+    print("\nInnkjøp")
+    r = pg.evaluate("""()=>{const old=db; db={artists:[],folders:[],albums:[['2023-05-01',100],['2025-12-31',50],['2025-01-01',null],['',9]].map(([d,k])=>blankAlbum({title:'x',owned:true,purchaseDate:d,price:k})).concat(blankAlbum({title:'y',owned:false,purchaseDate:'2025-02-02',price:7}))};
+      const y=buyStats('ar').map(x=>[x.k,x.n,x.kr]), m=buyStats('mnd','2026-01-15'); db=old; return [y,m.length,m[0].k,m[11].k,m[10].n,m[10].kr]}""")
+    check(r == [[["2023", 1, 100], ["2024", 0, 0], ["2025", 2, 50]], 12, "2025-02", "2026-01", 1, 50], "antall og kroner per år (med tomme år) og siste 12 måneder", r)
+    pg.evaluate("window.__cfg=[]"); go(pg, "#/", 700); n = pg.evaluate("__cfg.length"); pg.evaluate("window.__cfg=[]"); pg.click("[data-buy=mnd]"); pg.wait_for_timeout(400)
+    check(n == 6 and pg.evaluate("__cfg[1].data.labels.length") == 12, "bytte til måned tegner 12 søyler", n); pg.click("[data-buy=ar]")
+
+    pg.set_viewport_size({"width": 390, "height": 844})
+    for st in ["pending", "saving", "ok", "error"]:
+        pg.evaluate(f"setSync('{st}')"); pg.wait_for_timeout(60)
+        r = pg.evaluate("(()=>{const i=[...document.querySelectorAll('[data-info]')].find(x=>x.offsetWidth).getBoundingClientRect(), l=[...document.querySelector('#lockTop').children].map(x=>x.getBoundingClientRect()).filter(x=>x.width); return [Math.round(i.right), Math.round(Math.min(...l.map(x=>x.left)))]})()")
+        check(r[0] <= r[1], f"(i)-knappen er ikke dekket på mobil ({st})", r)
+    pg.set_viewport_size({"width": 1366, "height": 900})
+
+    print("\nSjangre")
+    pg.evaluate("ui.genres=null; db.albums[0].genre='Tst A'; db.albums[1].genre='Tst B'; db.albums[2].genre='Tst B'; save()"); go(pg, "#/sjangre")
+    check(pg.is_disabled("#gBtn"), "knappen er av til noe er valgt")
+    pg.check("[data-genre='Tst A']"); pg.check("[data-genre='Tst B']"); check("2 sjangre" in pg.inner_text("#gBtn") and pg.locator("details[open]").count() == 0, "avkryssing åpner ikke lista")
+    pg.click("#gBtn"); check(pg.input_value("#gName") == "Tst B", "forslaget er den mest brukte"); pg.fill("#gName", "Tst C"); pg.click("button[form=gf]"); pg.wait_for_timeout(300)
+    check(pg.evaluate("db.albums.slice(0,3).map(a=>a.genre).join()") == "Tst C,Tst C,Tst C" and pg.locator("#modal").count() == 0, "sjangrene slås sammen")
+    pg.click(".toast button"); pg.wait_for_timeout(200); check(pg.evaluate("db.albums.slice(0,3).map(a=>a.genre).join()") == "Tst A,Tst B,Tst B", "angre gir de gamle sjangrene tilbake")
+
+    print("\nInstallering og uten nett")
+    mf = json.load(open(os.path.join(ROOT, "manifest.webmanifest"), encoding="utf8"))
+    check({"192x192", "512x512"} <= {i["sizes"] for i in mf["icons"]} and all(os.path.exists(os.path.join(ROOT, i["src"])) for i in mf["icons"]) and mf["display"] == "standalone" and mf["id"] == "/Vinyl-Vault.io/", "manifest med navn, ikoner og egen id")
+    c6 = b.new_context(viewport={"width": 390, "height": 844}); p6 = c6.new_page(); p6.on("pageerror", lambda e: errs.append("uten nett: " + str(e)[:200]))
+    for d in ["https://**"]: c6.route(d, lambda r: r.abort())
+    L = f"http://localhost:{PORT}/"
+    p6.goto(L); wait_js(p6, "loadState==='ok'"); wait_js(p6, "!!navigator.serviceWorker.controller", 10000); p6.wait_for_timeout(1000)
+    N = p6.evaluate("db.albums.length"); srv.terminate(); srv.wait(); c6.set_offline(True)
+    p6.goto(L + "index.html#/samling"); p6.reload(); wait_js(p6, "loadState==='ok'"); p6.wait_for_timeout(500)
+    check(p6.evaluate("db.albums.length") == N and p6.locator(".card").count() > 0, "appen åpner uten nett med hele samlingen")
+    p6.goto(L + "#/"); p6.wait_for_timeout(900); check(p6.evaluate("typeof Chart!=='undefined' && charts.length") == 6, "diagrammene virker uten nett")
+    p6.goto(L + "#/skann"); p6.wait_for_timeout(300); p6.fill("#scanCode", CODE); p6.click("#scanForm button"); wait_js(p6, "!!document.querySelector('#scanRes .panel')", 15000)
+    check("Uten nett" in p6.inner_text("#scanRes"), "«Har jeg denne?» forklarer hva som virker uten nett"); c6.close()
 
     print("\nFeil i nettleseren")
     check(not errs, "ingen JavaScript-feil", errs[:3])

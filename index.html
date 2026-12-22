@@ -9,10 +9,12 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://musicbrainz.org https://www.wikidata.org; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="description" content="Oversikt over vinylsamlingen: hva du eier, hva du mangler og hvor komplett hver artist er.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23111'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23333' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23333' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23f5a524'/%3E%3Ccircle cx='32' cy='32' r='2' fill='%23111'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
 <style>
-/* Vinyl Vault v1.18.2 – se CHANGELOG.md */
+/* Vinyl Vault v1.19.0 – se CHANGELOG.md */
 :root{
   --bg:#0b0d12; --bg2:#12151d;
   --glass:rgba(255,255,255,.055); --glass2:rgba(255,255,255,.09); --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.18);
@@ -405,6 +407,7 @@ body.ro .status{pointer-events:none}
 .scanbox.on video{display:block}
 .scanbox .scanline{position:absolute;left:10%;right:10%;top:50%;height:2px;background:var(--miss);box-shadow:0 0 12px var(--miss);display:none}
 .scanbox.on .scanline{display:block}
+.scanbox .camstop{position:absolute;bottom:12px;z-index:1}
 .scanform{display:flex;gap:8px}
 .scanform input{flex:1;min-width:0;padding:12px 14px;border-radius:12px;border:1px solid var(--line2);background:var(--field);color:var(--ink);font:inherit;font-size:1.05rem;letter-spacing:.04em}
 .scancard .rt .ed{display:block;margin-top:2px;font-size:.78rem;color:var(--dim)}
@@ -422,6 +425,17 @@ body.ro .status{pointer-events:none}
 .clashes{max-height:45vh;overflow:auto;margin:12px 0}
 .clash{padding:10px 0;border-bottom:1px solid var(--line);font-size:.92rem;overflow-wrap:anywhere}
 .clash span{color:var(--muted)}
+.sync em{display:none;font-style:normal}
+/* smal skjerm: plass til navn, versjon og (i) også når «Lagre nå» vises */
+@media (max-width:520px){#lockTop .savebtn span,#lockTop .sync span{display:none} #lockTop .savebtn,#lockTop .sync em{display:inline} #lockTop .lockbtn,#lockTop .sync{white-space:nowrap}}
+/* --- skann hylla og sjangre --- */
+.shst{margin:10px 0;font-size:.9rem}
+.gbar{position:sticky;top:8px;z-index:4;margin-bottom:12px}
+.gbar .btn:disabled{opacity:.55}
+details.gap summary input{width:20px;height:20px;flex:none;accent-color:var(--accent)}
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:var(--field)}
+.seg button{padding:6px 14px;border-radius:9px;color:var(--muted);font-size:.85rem}
+.seg button.on{background:var(--glass2);color:var(--ink);font-weight:600}
 /* --- mangler info --- */
 details.gap{padding:0;overflow:hidden}
 details.gap>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;cursor:pointer;list-style:none}
@@ -565,11 +579,11 @@ html[data-skin="rainbow"] .glass{backdrop-filter:blur(10px);-webkit-backdrop-fil
 <script>
 "use strict";
 /* =====================================================================
-   Vinyl Vault v1.18.2
+   Vinyl Vault v1.19.0
    Én fil, ingen egen server. Samlingen ligger i collection.json i GitHub-repoet:
    alle kan lese den, men bare den som har en GitHub-nøkkel med skrivetilgang kan endre den.
    ===================================================================== */
-const APP_VERSION = "1.18.2";
+const APP_VERSION = "1.19.0";
 const STORE_KEY = "vinylVault.data.v1";      // v1.0.0: samlingen lå bare her (flyttes til GitHub ved opplåsing)
 const BACKUP_KEY = "vinylVault.backup.v1";
 const CACHE_KEY = "vinylVault.cache.v2";      // siste kjente samling, vises straks ved oppstart
@@ -594,7 +608,7 @@ function hash(s){ let h = 2166136261; for (const c of String(s)) { h ^= c.charCo
 const dec = s => { try{ return decodeURIComponent(s); }catch(e){ return s; } };   // ødelagt %-kode i adressen skal ikke stoppe siden
 /* sant når du skriver i et felt på siden: bakgrunnsjobber skal da ikke tegne siden på nytt (teksten ville forsvunnet) */
 const typing = () => !!document.querySelector("#view textarea") || !!document.activeElement?.matches?.("#view input,#view select");
-const bgRefresh = () => { if (!typing()) refresh(); };
+const bgRefresh = () => { if (!typing() && !stopCam) refresh(); };   // heller ikke mens kameraet er på
 
 /* ---------- skinn ---------- */
 const SKIN_KEY = "vinylVault.skin";
@@ -761,7 +775,9 @@ function blankAlbum(p = {}){
     singles: Array.isArray(p.singles) ? p.singles.filter(x => x && String(x.t || "").trim()).map(x => ({ t: String(x.t).trim(), y: Number(x.y) || null, rg: /^[0-9a-f-]{36}$/.test(x.rg || "") ? x.rg : "" })) : null,   // bare når singlene er lagt inn/rettet for hånd
     folderId: String(p.folderId || ""),                           // satt når albumet ligger i en mappe (artistId er da tom)
     artistText: String(p.artistText || "").trim(),                // artistnavnet for album i mapper
-    barcode: /^\d{8,14}$/.test(String(p.barcode || "")) ? String(p.barcode) : "",   // strekkode (satt når platen er lagt inn med «Har jeg denne?»)
+    barcode: /^\d{8,14}$/.test(String(p.barcode || "")) ? String(p.barcode) : "",   // strekkode
+    edition: String(p.edition || "").trim().slice(0, 200),        // utgaven: format, land, år, plateselskap, katalognummer
+    relid: /^[0-9a-f-]{36}$/.test(p.relid || "") ? p.relid : "",  // MusicBrainz release (akkurat denne utgaven)
   };
 }
 
@@ -988,7 +1004,7 @@ async function load(){
     if (canEdit() && rem.missing) save();                          // første lagring lager filen
   }catch(e){
     if (e.auth){ lockOut(e.message); return load(); }
-    if (loadState === "ok") toast("Viser lagret kopi – fikk ikke kontakt med GitHub");
+    if (loadState === "ok") { toast(navigator.onLine === false ? "Uten nett – viser samlingen slik den var sist" : "Viser lagret kopi – fikk ikke kontakt med GitHub"); if (sync.dirty && canEdit()) setSync("pending"); }
     else { loadState = "error"; loadError = e.message; }
   }
   refresh();
@@ -1043,7 +1059,7 @@ const MERGE_GROUPS = {
   artists: [["Navn", "name"], ["Notater", "notes"], ["", "mbid"]],
   folders: [["Navn", "name"], ["Notater", "notes"]],
   albums: [["Tittel", "title"], ["Plassering", "artistId", "folderId", "artistText"], ["Status", "owned", "wishlist"], ["Favoritt", "favorite"], ["År", "year"], ["Sjanger", "genre"], ["Cover", "cover"],
-    ["Trackliste", "tracks", "trackLen", "trackSide"], ["Pris", "price"], ["Kjøpsdato", "purchaseDate"], ["Tilstand", "condition"], ["Notater", "notes"], ["Singler", "singles"], ["", "rgid"], ["", "barcode"]],
+    ["Trackliste", "tracks", "trackLen", "trackSide"], ["Pris", "price"], ["Kjøpsdato", "purchaseDate"], ["Tilstand", "condition"], ["Notater", "notes"], ["Singler", "singles"], ["", "rgid"], ["Strekkode", "barcode"], ["Utgave", "edition", "relid"]],
 };
 function merge3(base, mine, theirs, prefer = "mine"){
   const cp = d => validate(JSON.parse(dataText(d)));
@@ -1136,9 +1152,9 @@ function setSync(state, msg = ""){ syncState = state; syncMsg = msg; drawLock();
 /* ---------- lås ---------- */
 function lockHtml(){
   const st = !canEdit() ? "" :
-    syncState === "error" ? `<button class="sync err" data-act="retrySync" title="${esc(syncMsg)}">⚠️ Ikke lagret – prøv igjen</button>` :
-    syncState === "pending" ? '<button class="savebtn" data-act="saveNow" title="Lagres automatisk etter 1 minutt uten endringer">💾 Lagre nå</button>' :
-    syncState === "saving" ? '<span class="sync">Lagrer…</span>' : syncState === "ok" ? '<span class="sync ok">✓ Lagret på GitHub</span>' : "";
+    syncState === "error" ? `<button class="sync err" aria-label="Ikke lagret – prøv igjen" data-act="retrySync" title="${esc(syncMsg)}">⚠️<span> Ikke lagret – prøv igjen</span><em> Feil</em></button>` :
+    syncState === "pending" ? '<button class="savebtn" data-act="saveNow" title="Lagres automatisk etter 1 minutt uten endringer" aria-label="Lagre nå">💾<span> Lagre nå</span></button>' :
+    syncState === "saving" ? '<span class="sync">Lagrer…</span>' : syncState === "ok" ? '<span class="sync ok">✓<span> Lagret på GitHub</span></span>' : "";
   return st + `<button class="lockbtn${canEdit() ? " on" : ""}" data-act="lock" aria-label="${canEdit() ? "Redigering er på. Trykk for å låse" : "Lås opp redigering"}">${canEdit() ? "🔓 Redigerer" : "🔒 Lås opp"}</button>`;
 }
 function drawLock(){
@@ -1259,7 +1275,7 @@ const NAV = [
 const SIDE_EXTRA = [["#/onsker", "⭐", "Ønskeliste"], ["#/favoritter", "❤️", "Favoritter"], ["#/data", "💾", "Data og backup"]];
 function drawNav(route){
   const top = "#/" + (route[0] || "");
-  const active = h => h === top || (h === "#/artister" && (top === "#/artist" || top === "#/mappe")) || (h === "#/mer" && ["#/onsker","#/favoritter","#/data"].includes(top));
+  const active = h => h === top || (h === "#/artister" && (top === "#/artist" || top === "#/mappe")) || (h === "#/mer" && ["#/onsker","#/favoritter","#/data","#/skann","#/info","#/hylla","#/sjangre"].includes(top));
   const items = NAV.map(([h, t, i]) => `<a class="navbtn${active(h) ? " on" : ""}" href="${h}" ${active(h) ? 'aria-current="page"' : ""}>${IC[i]}<span>${t}</span></a>`).join("");
   $("#bottom").innerHTML = items;
   $("#side").innerHTML = `<div class="ai-row"><a class="brand" href="#/">${discSvg()}<span class="bt">Vinyl Vault<span class="ai-ver">v${APP_VERSION}</span></span></a><button type="button" class="ai-btn" data-info aria-label="Om appen og hjelp" title="Om appen og hjelp" aria-haspopup="dialog">i</button></div><div class="lockbar" id="sideLock"></div>` + NAV.slice(0, 4).map(([h, t, i]) =>
@@ -1302,11 +1318,13 @@ function route(){
     case "data": html = viewData(); break;
     case "skann": html = viewScan(); break;
     case "info": html = viewInfo(); break;
+    case "hylla": html = viewShelf(); break;
+    case "sjangre": html = viewGenres(); break;
     default: html = notFound();
   }
   V.innerHTML = `<div class="view">${html}</div>`;
   if (html !== notFound()) after[r || ""]?.(id, sub);   // ikke tegn detaljer for noe som ikke finnes (f.eks. etter import)
-  document.title = (r === "skann" ? "Har jeg denne? – " : r === "info" ? "Mangler info – " : r === "album" && album(id) ? album(id).title + " – " : r === "artist" && artist(id) ? artist(id).name + " – " : r === "mappe" && folder(id) ? (sub && folderGroups(id).get(sub) ? folderGroups(id).get(sub)[0].artistText + " – " : "") + folder(id).name + " – " : "") + "Vinyl Vault";
+  document.title = (r === "skann" ? "Har jeg denne? – " : r === "info" ? "Mangler info – " : r === "hylla" ? "Skann hylla – " : r === "sjangre" ? "Rydd sjangre – " : r === "album" && album(id) ? album(id).title + " – " : r === "artist" && artist(id) ? artist(id).name + " – " : r === "mappe" && folder(id) ? (sub && folderGroups(id).get(sub) ? folderGroups(id).get(sub)[0].artistText + " – " : "") + folder(id).name + " – " : "") + "Vinyl Vault";
 }
 /* tegner på nytt uten å hoppe til toppen */
 function refresh(){ const y = scrollY; route(); scrollTo(0, y); }
@@ -1387,6 +1405,14 @@ function viewDashboard(){
   ${favs.length ? `<div class="section"><div class="sh"><h2>Favorittalbum</h2><a class="link" href="#/favoritter">Se alle</a></div>
     <div class="hscroll stag">${groupedCards(favs, "#/favoritter", l => `${l.length} favoritter`)}</div></div>` : ""}
 
+  <div class="section"><div class="sh"><h2>Innkjøp</h2><div class="seg" role="group" aria-label="Vis innkjøp per"><button data-buy="ar" aria-pressed="${ui.buy !== "mnd"}"${ui.buy !== "mnd" ? ' class="on"' : ""}>År</button><button data-buy="mnd" aria-pressed="${ui.buy === "mnd"}"${ui.buy === "mnd" ? ' class="on"' : ""}>Måned</button></div></div>
+    <p class="muted" style="margin:0 0 12px;font-size:.9rem">${buyText()}</p>
+    <div class="charts">
+      <div class="chartbox glass"><h3>Plater kjøpt <small class="muted" style="font-weight:500">(${ui.buy === "mnd" ? "siste 12 måneder" : "per år"})</small></h3><div class="cv"><canvas id="ch5"></canvas></div></div>
+      <div class="chartbox glass"><h3>Kroner brukt <small class="muted" style="font-weight:500">(${ui.buy === "mnd" ? "siste 12 måneder" : "per år"})</small></h3><div class="cv"><canvas id="ch6"></canvas></div></div>
+    </div>
+  </div>
+
   <div class="section"><div class="sh"><h2>Statistikk</h2></div>
     <div class="charts">
       <div class="chartbox glass"><h3>Album per artist <small class="muted" style="font-weight:500">(eier minst 2)</small></h3><div class="cv"><canvas id="ch1"></canvas></div></div>
@@ -1416,6 +1442,17 @@ function loadChartJs(){
   if (!chartLoad) chartLoad = loadScript(CHART_LOCAL).catch(() => loadScript(CHART_URL)).catch(e => { chartLoad = null; throw e; });
   return chartLoad;
 }
+/* innkjøp av eide plater per år (også år uten kjøp) eller de siste 12 månedene */
+function buyStats(mode, now = today()){
+  const l = db.albums.filter(a => a.owned && a.purchaseDate), keys = [];
+  if (mode === "mnd") { let y = +now.slice(0, 4), m = +now.slice(5, 7); for (let i = 0; i < 12; i++) { keys.unshift(`${y}-${String(m).padStart(2, "0")}`); if (!--m) { m = 12; y--; } } }
+  else if (l.length) { const ys = l.map(a => +a.purchaseDate.slice(0, 4)); for (let y = Math.min(...ys); y <= Math.max(...ys); y++) keys.push(String(y)); }
+  return keys.map(k => { const x = l.filter(a => a.purchaseDate.startsWith(k)); return { k, label: mode === "mnd" ? new Date(k + "-15").toLocaleDateString("nb-NO", { month: "short" }) + (k.endsWith("-01") || k === keys[0] ? " " + k.slice(0, 4) : "") : k, n: x.length, kr: x.reduce((s, a) => s + (a.price || 0), 0) }; });
+}
+function buyText(){
+  const y = today().slice(0, 4), x = buyStats("ar").find(z => z.k === y), l = db.albums.filter(a => a.owned && !a.purchaseDate).length;
+  return (x && x.n ? `I ${y}: ${x.n} ${x.n === 1 ? "plate" : "plater"} for ${nok(x.kr)}, i snitt ${nok(x.kr / x.n)} per plate.` : `Ingen innkjøp registrert i ${y}.`) + (l ? ` ${l} eide ${l === 1 ? "plate" : "plater"} uten kjøpsdato er ikke med.` : "");
+}
 function drawCharts(){
   if (!document.getElementById("ch1")) return;
   if (typeof Chart === "undefined"){
@@ -1429,12 +1466,17 @@ function drawCharts(){
   Chart.defaults.color = cssVar("--muted"); Chart.defaults.font.family = cssVar("--body"); Chart.defaults.borderColor = cssVar("--track");
   const OWN = cssVar("--ok"), MISS = cssVar("--miss"), ACC = cssVar("--accent");
   const arts = sortedArtists().map(a => ({ a, s: artistStats(a.id) })).filter(x => x.s.own >= MIN_OWNED);
-  const base = { responsive: true, maintainAspectRatio: false, animation: { duration: 700 }, plugins: { legend: { labels: { boxWidth: 12, usePointStyle: true } } } };
+  const base = { locale: "nb-NO", responsive: true, maintainAspectRatio: false, animation: { duration: 700 }, plugins: { legend: { labels: { boxWidth: 12, usePointStyle: true } } } };
   charts.push(new Chart(document.getElementById("ch1"), { type: "bar",
     data: { labels: arts.map(x => x.a.name), datasets: [
       { label: "Eier", data: arts.map(x => x.s.own), backgroundColor: OWN, borderRadius: 6 },
       { label: "Mangler", data: arts.map(x => x.s.miss), backgroundColor: MISS, borderRadius: 6 }] },
     options: { ...base, scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, beginAtZero: true, ticks: { precision: 0 } } } } }));
+  const buy = buyStats(ui.buy);
+  for (const [cid, key, name, col] of [["ch5", "n", "Plater", ACC], ["ch6", "kr", "Kroner", cssVar("--wish")]])
+    charts.push(new Chart(document.getElementById(cid), { type: "bar",
+      data: { labels: buy.map(x => x.label), datasets: [{ label: name, data: buy.map(x => x[key]), backgroundColor: col, borderRadius: 6, maxBarThickness: 64 }] },
+      options: { ...base, plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => key === "kr" ? nok(c.parsed.y) : `${c.parsed.y} plater` } } }, scales: { x: { grid: { display: false } }, y: { beginAtZero: true, ticks: { precision: 0 } } } } }));
   const dec = {};
   db.albums.forEach(a => { if (!a.year) return; const d = Math.floor(a.year / 10) * 10; dec[d] = dec[d] || { own: 0, miss: 0 }; dec[d][a.owned ? "own" : "miss"]++; });
   const decs = Object.keys(dec).map(Number).sort((a, b) => a - b);
@@ -1740,6 +1782,7 @@ function viewAlbum(id){
         ${fact("Artist", esc(albArtist(a)))}${fo ? fact("Mappe", esc(fo.name)) : ""}${fact("Utgivelsesår", a.year)}${fact("Sjanger", esc(a.genre))}
         ${fact("Spor", a.tracks.length ? a.tracks.length + (totalLen(a) ? " · " + hmmss(totalLen(a)) : "") : "")}${fact("Kjøpspris", a.price != null ? nok(a.price) : "")}${fact("Tilstand", esc(a.condition))}
         ${fact("Kjøpsdato", fmtDate(a.purchaseDate))}${fact("Status", (a.owned ? "✅ Eier" : "❌ Mangler") + (a.favorite ? " · ❤️" : "") + (a.wishlist && !a.owned ? " · ⭐" : ""))}
+        ${a.edition || a.barcode ? fact("Utgave", (a.relid ? `<a href="https://musicbrainz.org/release/${a.relid}" target="_blank" rel="noopener">${esc(a.edition || "MusicBrainz")} ↗</a>` : esc(a.edition)) + (a.barcode ? `${a.edition ? "<br>" : ""}<small class="muted">Strekkode ${esc(a.barcode)}</small>` : "")) : ""}
       </div>
     </div>
       <div class="panel glass o4" id="singlePanel"></div>
@@ -2088,6 +2131,9 @@ function viewMore(){
     ${it("#/favoritter", "❤️", "Favorittalbum", `${f} album`)}
     ${it("#/skann", "📷", "Har jeg denne?", "Skann strekkoden på en plate")}
     ${it("#/info", "🧩", "Mangler info", (n => n ? `${n} av platene du eier mangler noe` : "Alle platene du eier har all info")(db.albums.filter(a => infoGaps(a).length).length))}
+    ${canEdit() ? it("#/hylla", "📚", "Skann hylla", `${shelfDone()} av ${t.own} plater har strekkode`) : ""}
+    ${it("#/sjangre", "🏷️", canEdit() ? "Rydd sjangre" : "Sjangre", (n => `${n} ${n === 1 ? "sjanger" : "sjangre"}`)(new Set(db.albums.map(a => a.genre).filter(Boolean)).size))}
+    ${installEvt ? `<button class="mitem glass" data-act="install" style="text-align:left"><div class="ic">📲</div><div><b>Installer appen</b><span>Eget ikon og fullskjerm</span></div></button>` : ""}
     ${it("#/data", "💾", "Data og backup", "Eksport, import, backup og gjenoppretting")}
     <a class="mitem glass" href="#/" style="pointer-events:none"><div class="ic">💰</div><div><b>Samlingsverdi</b><span>${nok(t.value)} for ${t.own} eide plater</span></div></a>
   </div>
@@ -2365,7 +2411,10 @@ async function mbTracks(rgid, hint = 0){
   if (!rel.length) rel = (await mbReleases(rgid, "")).filter(x => relCount(x) > 0);
   if (!rel.length) return [];
   const best = pickRelease(rel, hint);
-  const full = (best.media || []).some(m => (m.tracks || []).length) ? best : await mb(`/release/${best.id}?inc=recordings`);
+  return releaseTracks((best.media || []).some(m => (m.tracks || []).length) ? best : await mb(`/release/${best.id}?inc=recordings`));
+}
+const mbReleaseTracks = async relid => releaseTracks(await mb(`/release/${relid}?inc=recordings`));
+function releaseTracks(full){
   return (full.media || []).flatMap(m => (m.tracks || []).map(t => {
     const num = String(t.number || "").trim(), sm = num.match(/^([A-Z]{1,2})\s*\d*$/i);
     return { t: t.title || (t.recording || {}).title || "", len: Math.round((t.length || (t.recording || {}).length || 0) / 1000) || null, side: sm ? sm[1].toUpperCase() : "" };
@@ -2676,6 +2725,8 @@ function albumForm(id, presetArtist, presetFolder, presetText){
     <div class="field"><label for="fDate">Kjøpsdato</label><input id="fDate" type="date" value="${esc(a.purchaseDate)}"></div>
     <div class="field full"><label for="fCond">Tilstand</label><select id="fCond"><option value="">–</option>
       ${CONDITIONS.concat(a.condition && !CONDITIONS.includes(a.condition) ? [a.condition] : []).map(c => `<option${c === a.condition ? " selected" : ""}>${esc(c)}</option>`).join("")}</select></div>
+    <div class="field full"><label for="fEdition">Utgave</label><input id="fEdition" maxlength="200" value="${esc(a.edition)}" placeholder="F.eks. LP · UK · 1973 · Harvest · SHVL 804" autocomplete="off"></div>
+    <div class="field full"><label for="fBarcode">Strekkode</label><input id="fBarcode" inputmode="numeric" maxlength="20" value="${esc(a.barcode)}" placeholder="8–14 siffer, hvis platen har en" autocomplete="off"></div>
     <div class="field full"><label for="fTracks">Trackliste</label><textarea id="fTracks" placeholder="Side A&#10;Speak to Me 1:13&#10;Side B&#10;Money 6:22">${esc(tracksToText(a))}</textarea><div class="hint">Ett spor per linje, spilletid til slutt (3:45). «Side A» / «Side B» på egne linjer.</div></div>
     <div class="field full"><label for="fNotes">Notater</label><textarea id="fNotes" style="min-height:80px">${esc(a.notes)}</textarea></div>
     <div class="warn" id="fWarn" role="alert"></div>
@@ -2727,6 +2778,8 @@ function albumForm(id, presetArtist, presetFolder, presetText){
       m.querySelectorAll(".err").forEach(x => x.classList.remove("err"));
       if (!title) { g("#fTitle").parentElement.classList.add("err"); g("#fTitle").focus(); return; }
       if (inF && !id && !g("#fArtistText").value.trim()) { g("#fArtistText").parentElement.classList.add("err"); g("#fArtistText").focus(); return; }
+      const bc = barcodeNorm(g("#fBarcode").value);
+      if (g("#fBarcode").value.trim() && !okBarcode(bc)) { g("#fBarcode").parentElement.classList.add("err"); g("#fBarcode").focus(); return; }
       let newName = "";
       if (artistId === "__new"){
         const nm = g("#fNewArtist").value.trim();
@@ -2747,6 +2800,7 @@ function albumForm(id, presetArtist, presetFolder, presetText){
       const owned = g("#fOwn1").checked;
       const data = blankAlbum({ ...a, artistId, artistText: inF ? g("#fArtistText").value : "", title, year: g("#fYear").value, genre: g("#fGenre").value, cover: g("#fCover").value,
         ...(() => { const t = parseTrackText(g("#fTracks").value); return { tracks: t.map(x => x.t), trackLen: t.map(x => x.len), trackSide: t.map(x => x.side) }; })(), owned, price: g("#fPrice").value, purchaseDate: g("#fDate").value,
+        barcode: bc, edition: g("#fEdition").value, relid: g("#fEdition").value.trim() === a.edition ? a.relid : "",
         condition: g("#fCond").value, notes: g("#fNotes").value.trim(), favorite: g("#fFav").checked, wishlist: g("#fWish").checked && !owned });
       if (id) Object.assign(album(id), data); else db.albums.push(data);
       const autoInfo = inF && !id && g("#fAutoInfo")?.checked;
@@ -2781,26 +2835,31 @@ function sameAlbum(x, artistName, title, rgid){
   return !!t && titleKey(x.title) === t && artKey(albArtist(x)) === artKey(artistName);
 }
 const findAlbum = (artistName, title, rgid, skipId) => db.albums.find(x => x.id !== skipId && sameAlbum(x, artistName, title, rgid));
-function viewScan(){
+function scanBoxHtml(){
   const cam = "BarcodeDetector" in window && !!navigator.mediaDevices?.getUserMedia;
-  return `<a class="crumb" href="#/mer">${IC.back}Mer</a>
-  <div class="head"><div><h1>📷 Har jeg denne?</h1><p class="sub">Skann strekkoden bak på platen, eller skriv inn tallene under den.</p></div></div>
-  <div class="panel glass" style="margin-top:0">
-    ${cam ? `<div class="scanbox" id="scanBox"><video id="scanVid" playsinline muted></video><i class="scanline"></i>
+  return `${cam ? `<div class="scanbox" id="scanBox"><video id="scanVid" playsinline muted></video><i class="scanline"></i>
       <button class="btn pri" id="scanStart">📷 Start kamera</button></div>` : `<p class="muted" style="margin-top:0">Denne nettleseren kan ikke lese strekkoder med kameraet (det kan Chrome på Android). Skriv inn tallene i stedet.</p>`}
     <form class="scanform" id="scanForm" novalidate>
       <input id="scanCode" inputmode="numeric" autocomplete="off" placeholder="Strekkode, f.eks. 5099902987729" aria-label="Strekkode" maxlength="20">
       <button class="btn pri" type="submit">Søk</button>
-    </form>
+    </form>`;
+}
+function viewScan(){
+  return `<a class="crumb" href="#/mer">${IC.back}Mer</a>
+  <div class="head"><div><h1>📷 Har jeg denne?</h1><p class="sub">Skann strekkoden bak på platen, eller skriv inn tallene under den.</p></div></div>
+  <div class="panel glass" style="margin-top:0">
+    ${scanBoxHtml()}
   </div>
   <div id="scanRes"></div>`;
 }
 after.skann = () => {
   const f = $("#scanForm"); if (!f) return;
   f.onsubmit = e => { e.preventDefault(); lookupBarcode(barcodeNorm($("#scanCode").value)); };
-  $("#scanStart")?.addEventListener("click", startCam);
+  $("#scanStart")?.addEventListener("click", () => startCam(lookupBarcode));
+  if (ui.scanCode) { const c = ui.scanCode; ui.scanCode = ""; $("#scanCode").value = c; lookupBarcode(c); }
 };
-async function startCam(){
+/* onHit(kode) kalles for hver kode. keep: kameraet står på til du stopper det (Skann hylla) */
+async function startCam(onHit, keep){
   const box = $("#scanBox"), vid = $("#scanVid"), btn = $("#scanStart"); if (!box) return;
   let stream, det;
   try{
@@ -2813,16 +2872,19 @@ async function startCam(){
     return;
   }
   let alive = true;
-  const stop = () => { alive = false; stream.getTracks().forEach(t => t.stop()); box.classList.remove("on"); if (btn) btn.hidden = false; };
+  let last = "", lastAt = 0;
+  const stop = () => { alive = false; stream.getTracks().forEach(t => t.stop()); box.classList.remove("on"); if (btn) { btn.hidden = false; btn.classList.remove("camstop"); btn.textContent = "📷 Start kamera"; } if (stopCam === stop) stopCam = null; };
   if (stopCam) stopCam();
   stopCam = stop;
-  vid.srcObject = stream; box.classList.add("on"); btn.hidden = true;
+  vid.srcObject = stream; box.classList.add("on");
+  if (keep) { btn.classList.add("camstop"); btn.textContent = "⏹ Stopp kamera"; btn.addEventListener("click", e => { e.stopImmediatePropagation(); stop(); }, { once: true, capture: true }); } else btn.hidden = true;
   try{ await vid.play(); }catch(e){}
   const tick = async () => {
     if (!alive || !document.contains(vid)) return stop();
     try{
       const hit = (await det.detect(vid)).map(b => barcodeNorm(b.rawValue)).find(okBarcode);
-      if (hit) { stop(); stopCam = null; navigator.vibrate?.(80); $("#scanCode").value = hit; lookupBarcode(hit); return; }
+      if (hit && keep) { if (hit !== last || Date.now() - lastAt > 4000) { navigator.vibrate?.(80); onHit(hit); } last = hit; lastAt = Date.now(); }
+      else if (hit) { stop(); navigator.vibrate?.(80); $("#scanCode").value = hit; onHit(hit); return; }
     }catch(e){}
     setTimeout(tick, 250);
   };
@@ -2837,19 +2899,21 @@ function barcodeHits(j){
     const artistN = ac.map(c => (c.name || (c.artist || {}).name || "") + (c.joinphrase || "")).join("");
     const li = (r["label-info"] || [])[0] || {};
     const ed = [[...new Set((r.media || []).map(x => x.format).filter(Boolean))].join(" + "), r.country, String(r.date || "").slice(0, 4), (li.label || {}).name, li["catalog-number"]].filter(Boolean).join(" · ");
-    if (!m.has(g.id)) m.set(g.id, { rgid: g.id, title: g.title || r.title || "", artist: artistN, artistMbid: (ac[0] && ac[0].artist && ac[0].artist.id) || "", edition: ed });
+    const vinyl = isVinyl(r);
+    if (!m.has(g.id) || (vinyl && !m.get(g.id).vinyl)) m.set(g.id, { vinyl, relid: /^[0-9a-f-]{36}$/.test(r.id || "") ? r.id : "", rgid: g.id, title: g.title || r.title || "", artist: artistN, artistMbid: (ac[0] && ac[0].artist && ac[0].artist.id) || "", edition: ed });
   }
   return [...m.values()];
 }
+const mbBarcode = async code => barcodeHits(await mb(`/release?query=${encodeURIComponent(barcodeForms(code).map(c => "barcode:" + c).join(" OR "))}&limit=10`));
 async function lookupBarcode(code){
   const R = $("#scanRes"); if (!R) return;
   if (!okBarcode(code)) { R.innerHTML = '<p style="color:var(--miss)">En strekkode har 8–14 siffer. Sjekk tallene og prøv igjen.</p>'; return; }
   const local = db.albums.find(a => sameBarcode(a.barcode, code));
-  if (local) { R.innerHTML = scanCard({ rgid: local.rgid, title: local.title, artist: albArtist(local), edition: "" }, code); bindScan(R, code, []); return; }
+  if (local) { R.innerHTML = scanCard({ rgid: local.rgid, title: local.title, artist: albArtist(local), edition: local.edition }, code); bindScan(R, code, []); return; }
   R.innerHTML = `<p class="muted"><span class="spin"></span>Slår opp ${esc(code)} i MusicBrainz …</p>`;
   let hits;
-  try{ hits = barcodeHits(await mb(`/release?query=${encodeURIComponent(barcodeForms(code).map(c => "barcode:" + c).join(" OR "))}&limit=10`)); }
-  catch(e){ if (document.contains(R)) R.innerHTML = `<p style="color:var(--miss)">${esc(e.message)}</p>`; return; }
+  try{ hits = await mbBarcode(code); }
+  catch(e){ if (document.contains(R)) R.innerHTML = `<div class="panel glass"><p style="margin:0;color:var(--miss)">${esc(e.message)}</p><p class="muted" style="margin:8px 0 0;font-size:.85rem">Uten nett kjenner appen bare igjen plater som har strekkoden lagret. Du kan søke på artist eller tittel i <a href="#/samling">Samling</a>.</p></div>`; return; }
   if (!document.contains(R)) return;
   if (!hits.length) { R.innerHTML = `<div class="panel glass"><p style="margin:0">Fant ingen plate med strekkode <b>${esc(code)}</b> i MusicBrainz.</p><p class="muted" style="margin:8px 0 0;font-size:.85rem">Søk på artist og tittel under Samling, eller legg den inn for hånd.</p></div>`; return; }
   R.innerHTML = hits.map(h => scanCard(h, code)).join("") + '<p class="src">Fra <a href="https://musicbrainz.org" target="_blank" rel="noopener">MusicBrainz</a>.</p>';
@@ -2878,8 +2942,8 @@ function bindScan(R, code, hits){
     const b = e.target.closest("[data-sc]"); if (!b || !canEdit()) return;
     if (b.dataset.sc === "bought") {
       const a = album(b.dataset.id); if (!a) return;
-      const old = { owned: a.owned, wishlist: a.wishlist, purchaseDate: a.purchaseDate, barcode: a.barcode };
-      Object.assign(a, { owned: true, wishlist: false, purchaseDate: a.purchaseDate || today(), barcode: a.barcode || code }); save();
+      const old = { owned: a.owned, wishlist: a.wishlist, purchaseDate: a.purchaseDate, barcode: a.barcode, edition: a.edition, relid: a.relid };
+      Object.assign(a, { owned: true, wishlist: false, purchaseDate: a.purchaseDate || today(), barcode: a.barcode || code }); { const h = hits.find(x => sameAlbum(a, x.artist, x.title, x.rgid)); if (h && !a.edition) { a.edition = h.edition; a.relid = h.relid; } } save();
       toast(`${a.title} er merket som kjøpt`, () => { const x = album(a.id); if (!x || !canEdit()) return; Object.assign(x, old); save(); refresh(); toast("Angret"); });
       location.hash = "#/album/" + a.id; return;
     }
@@ -2899,7 +2963,7 @@ function bindScan(R, code, hits){
       const ex = db.artists.find(y => artKey(y.name) === artKey(h.artist));
       if (ex) artistId = ex.id; else { const n = { id: uid(), name: h.artist || "Ukjent artist", notes: "", mbid: /^[0-9a-f-]{36}$/.test(h.artistMbid) ? h.artistMbid : "" }; db.artists.push(n); artistId = n.id; }
     }
-    const a = blankAlbum({ artistId, folderId, artistText, title: x.title, year: x.year, owned: own, wishlist: !own, purchaseDate: own ? today() : "", barcode: code });
+    const a = blankAlbum({ artistId, folderId, artistText, title: x.title, year: x.year, owned: own, wishlist: !own, purchaseDate: own ? today() : "", barcode: code, edition: h.edition, relid: h.relid });
     db.albums.push(a);
     try{ await overwriteInfo(a, x); }catch(err){}
     save();
@@ -2950,10 +3014,161 @@ after.info = () => {
   document.querySelectorAll("details[data-k]").forEach(d => { if (open.has(d.dataset.k)) d.open = true; d.addEventListener("toggle", () => d.open ? open.add(d.dataset.k) : open.delete(d.dataset.k)); });
 };
 
+
+/* =====================================================================
+   SKANN HYLLA – strekkode og utgave på platene du har, én etter én
+   ===================================================================== */
+const shelf = [];   // [{ code, st: wait|ok|had|ask|none|err, albumId, hit, note }] – nyeste først, bare i minnet
+const shelfDone = () => ownedAlbums().filter(a => a.barcode).length;
+function viewShelf(){
+  const own = ownedAlbums().length, n = shelfDone();
+  if (!canEdit()) return `<a class="crumb" href="#/mer">${IC.back}Mer</a>${emptyBox("Lås opp redigering for å skanne hylla.", '<button class="btn pri" data-act="lock">Lås opp</button>')}`;
+  return `<a class="crumb" href="#/mer">${IC.back}Mer</a>
+  <div class="head"><div><h1>📚 Skann hylla</h1><p class="sub">Skann platene du har, én etter én. Appen kobler strekkoden til riktig plate og lagrer utgaven.</p></div></div>
+  <div class="stat glass hl" style="margin-bottom:14px"><div class="k">Med strekkode</div><div class="v" id="shelfN">${n} av ${own}</div><div id="shelfP">${progress(pct(n, own))}</div></div>
+  <div class="panel glass" style="margin-top:0">
+    ${scanBoxHtml()}
+    <p class="muted" style="font-size:.85rem;margin:10px 0 0">Eldre plater har ofte ingen strekkode. Rediger dem og skriv inn plateselskap og katalognummer under «Utgave» i stedet.</p>
+  </div>
+  <div id="scanRes"></div><div id="shelfList"></div>`;
+}
+after.hylla = () => {
+  const f = $("#scanForm"); if (!f) return;
+  f.onsubmit = e => { e.preventDefault(); const c = barcodeNorm($("#scanCode").value);
+    if (!okBarcode(c)) { $("#scanRes").innerHTML = '<p style="color:var(--miss)">En strekkode har 8–14 siffer. Sjekk tallene og prøv igjen.</p>'; return; }
+    $("#scanRes").innerHTML = ""; $("#scanCode").value = ""; shelfAdd(c); };
+  $("#scanStart")?.addEventListener("click", () => startCam(shelfAdd, true));
+  $("#shelfList").onclick = shelfClick;
+  $("#shelfList").onchange = e => { const s = e.target.closest("[data-link]"); if (s && s.value) shelfLink(shelf[+s.dataset.link], s.value); };
+  drawShelf();
+};
+function drawShelf(){
+  const L = $("#shelfList"); if (!L) return;
+  const own = ownedAlbums(), n = shelfDone();
+  $("#shelfN").textContent = `${n} av ${own.length}`; $("#shelfP").innerHTML = progress(pct(n, own.length));
+  const free = own.filter(a => !a.barcode).sort(byArtistYear);
+  L.innerHTML = shelf.map((x, i) => {
+    const a = x.albumId && album(x.albumId), h = x.hit;
+    const pick = `<label class="where">Koble til <select data-link="${i}"><option value="">Velg plate …</option>${free.map(f => `<option value="${f.id}">${esc(albArtist(f))} – ${esc(f.title)}</option>`).join("")}</select></label>`;
+    const st = { wait: '<span class="spin"></span>Slår opp …', ok: "✅ Strekkode lagret", had: x.note === "annen" ? "👍 Du eier den, men med en annen strekkode (" + esc((a || {}).barcode || "") + ")" : "👍 Har strekkode fra før", err: "⚠️ " + esc(x.note || ""), none: "Fant ikke strekkoden i MusicBrainz",
+      ask: a ? (a.wishlist ? "⭐ På ønskelisten, ikke merket som eid" : "Ikke merket som eid") : "Fant ingen plate du eier med dette navnet" }[x.st];
+    return `<div class="panel glass scancard" data-i="${i}"><div class="row" style="border:0;padding:0">${a ? `<div class="thumb">${coverHtml(a)}</div>` : ""}
+      <div class="rt"><b>${esc(a ? a.title : h ? h.title : x.code)}</b><span>${esc(a ? albArtist(a) : h ? h.artist : "Strekkode")}</span>${h && h.edition ? `<span class="ed">${esc(h.edition)}</span>` : ""}</div></div>
+      <p class="shst">${st}${x.st === "ok" && x.note ? " · " + esc(x.note) : ""}</p>
+      ${x.st === "ask" && a ? '<div class="btns"><button class="btn pri" data-sh="own">✅ Merk som eid</button></div>' : ""}
+      ${(x.st === "ask" && !a) || x.st === "none" ? pick : ""}
+      ${x.st === "ask" && !a ? `<div class="btns" style="margin-top:10px"><button class="btn" data-sh="new">➕ Legg til som ny plate</button></div>` : ""}
+      ${x.st === "err" ? '<div class="btns"><button class="btn" data-sh="retry">Prøv igjen</button></div>' : ""}
+      ${x.st === "ok" ? '<div class="btns"><button class="btn" data-sh="undo">Feil plate? Angre</button></div>' : ""}</div>`;
+  }).join("");
+}
+function shelfAdd(code){
+  const i = shelf.findIndex(x => sameBarcode(x.code, code));
+  if (i >= 0) { if (shelf[i].st === "err") shelfLookup(shelf[i]); return; }
+  const x = { code, st: "wait" }; shelf.unshift(x);
+  const a = db.albums.find(y => y.owned && sameBarcode(y.barcode, code));
+  if (a) { x.st = "had"; x.albumId = a.id; drawShelf(); return; }
+  shelfLookup(x);
+}
+async function shelfLookup(x){
+  x.st = "wait"; drawShelf();
+  let hits;
+  try{ hits = await mbBarcode(x.code); }catch(e){ x.st = "err"; x.note = e.message; drawShelf(); return; }
+  if (!shelf.includes(x)) return;
+  if (!hits.length) { x.st = "none"; drawShelf(); return; }
+  const find = own => { for (const h of hits) { const a = db.albums.find(y => y.owned === own && !(own && y.barcode) && sameAlbum(y, h.artist, h.title, h.rgid)); if (a) return [h, a]; } };
+  const mine = find(true), other = mine ? null : find(false);
+  x.hit = (mine || other || [hits[0]])[0];
+  if (mine) return shelfLink(x, mine[1].id);
+  const twin = db.albums.find(y => y.owned && y.barcode && hits.some(h => sameAlbum(y, h.artist, h.title, h.rgid)));
+  if (twin) { x.st = "had"; x.albumId = twin.id; x.note = "annen"; drawShelf(); return; }
+  x.st = "ask"; if (other) x.albumId = other[1].id; drawShelf();
+}
+const KEEP = a => JSON.parse(JSON.stringify({ barcode: a.barcode, edition: a.edition, relid: a.relid, owned: a.owned, wishlist: a.wishlist, purchaseDate: a.purchaseDate, tracks: a.tracks, trackLen: a.trackLen, trackSide: a.trackSide }));
+async function shelfLink(x, id, own){
+  let a = album(id); if (!a || !canEdit() || !x) return;
+  x.before = KEEP(a); x.albumId = id; x.st = "ok"; x.note = "";
+  a.barcode = x.code; if (x.hit) { a.edition = x.hit.edition; a.relid = x.hit.relid; }
+  if (own) { a.owned = true; a.wishlist = false; a.purchaseDate = a.purchaseDate || today(); }
+  save(); drawShelf();
+  // samme utgave kan gi sider og spilletid som mangler (sportitlene dine beholdes)
+  if (!x.hit || !x.hit.relid || (allSet(a.trackSide) && allSet(a.trackLen))) return;
+  let t; try{ t = await mbReleaseTracks(x.hit.relid); }catch(e){ return; }
+  a = album(id); if (!a || x.st !== "ok" || a.barcode !== x.code) return;
+  if (fillFromEdition(a, t)) { x.note = "sider og spilletid fylt ut"; save(); drawShelf(); }
+}
+const allSet = l => l.length > 0 && l.every(Boolean);
+/* fyller bare hull, og bare når utgaven har de samme sporene i samme rekkefølge */
+function fillFromEdition(a, t){
+  if (!t.length) return false;
+  const was = JSON.stringify(trackRows(a));
+  if (!a.tracks.length) setTracks(a, t);
+  else {
+    if (t.length !== a.tracks.length || t.filter((y, i) => tnorm(y.t) === tnorm(a.tracks[i])).length < t.length * .8) return false;
+    const sides = t.every(y => y.side);
+    setTracks(a, t.map((y, i) => ({ t: a.tracks[i], len: a.trackLen[i] || y.len, side: sides && !allSet(a.trackSide) ? y.side : a.trackSide[i] || "" })));
+  }
+  return JSON.stringify(trackRows(a)) !== was;
+}
+function shelfClick(e){
+  const b = e.target.closest("[data-sh]"); if (!b || !canEdit()) return;
+  const x = shelf[+b.closest("[data-i]").dataset.i], k = b.dataset.sh; if (!x) return;
+  if (k === "retry") shelfLookup(x);
+  if (k === "own") shelfLink(x, x.albumId, true);
+  if (k === "new") { ui.scanCode = x.code; shelf.splice(shelf.indexOf(x), 1); location.hash = "#/skann"; }
+  if (k === "undo") { const a = album(x.albumId); if (a) { Object.assign(a, x.before); save(); } x.st = "ask"; x.albumId = ""; drawShelf(); }
+}
+
+/* =====================================================================
+   RYDD SJANGRE – gi nytt navn eller slå sammen
+   ===================================================================== */
+function genreGroups(){
+  const m = new Map(); for (const a of db.albums) { if (!m.has(a.genre)) m.set(a.genre, []); m.get(a.genre).push(a); }
+  return [...m].map(([g, l]) => ({ g, l: l.sort(byArtistYear) })).sort((x, y) => !x.g - !y.g || y.l.length - x.l.length || byName(x.g, y.g));
+}
+function viewGenres(){
+  const L = genreGroups(), n = L.filter(x => x.g).length, sel = ui.genres || (ui.genres = new Set());
+  [...sel].forEach(g => { if (!L.some(x => x.g === g)) sel.delete(g); });
+  return `<a class="crumb" href="#/mer">${IC.back}Mer</a>
+  <div class="head"><div><h1>🏷️ Rydd sjangre</h1><p class="sub">${n} ${n === 1 ? "sjanger" : "sjangre"} på ${db.albums.length} plater.${canEdit() ? " Kryss av én for å gi nytt navn, eller flere for å slå dem sammen." : ""}</p></div></div>
+  <div class="gbar edit-only"><button class="btn pri" data-act="genreMerge" id="gBtn" disabled></button></div>
+  ${L.map(({ g, l }) => `<details class="panel glass gap"><summary>${canEdit() ? `<input type="checkbox" data-genre="${esc(g)}" aria-label="Velg ${esc(g || "uten sjanger")}"${sel.has(g) ? " checked" : ""}>` : ""}<b>${g ? esc(g) : '<span class="muted">Uten sjanger</span>'}</b><span class="nbadge">${l.length}</span></summary>
+    ${l.map(a => thumbRow(a, "")).join("")}</details>`).join("")}`;
+}
+after.sjangre = () => {
+  const btn = () => { const b = $("#gBtn"), n = ui.genres.size; if (!b) return; b.disabled = !n; b.textContent = n > 1 ? `Slå sammen ${n} sjangre` : n ? "Gi nytt navn" : "Velg sjangre under"; };
+  document.querySelectorAll("[data-genre]").forEach(c => c.onchange = () => { c.checked ? ui.genres.add(c.dataset.genre) : ui.genres.delete(c.dataset.genre); btn(); });
+  btn();
+};
+function genreMergeForm(){
+  const sel = genreGroups().filter(x => (ui.genres || new Set()).has(x.g)); if (!sel.length) return;
+  const n = sel.reduce((s, x) => s + x.l.length, 0), first = (sel.find(x => x.g) || sel[0]).g;
+  openModal(`<h2>${sel.length > 1 ? "Slå sammen sjangre" : "Gi sjangeren nytt navn"}</h2>
+    <p class="muted">${sel.map(x => `${esc(x.g || "Uten sjanger")} (${x.l.length})`).join(", ")}</p>
+    <form class="form" id="gf" novalidate><div class="field full"><label for="gName">Ny sjanger på ${n} ${n === 1 ? "plate" : "plater"}</label>
+      <input id="gName" maxlength="60" list="gAll" autocomplete="off" value="${esc(first)}"><datalist id="gAll">${genreGroups().filter(x => x.g).map(x => `<option value="${esc(x.g)}">`).join("")}</datalist></div></form>
+    <div class="acts"><button class="btn" data-close>Avbryt</button><button class="btn pri" form="gf" type="submit">Lagre</button></div>`, (m, close) => {
+    m.querySelector("#gf").onsubmit = e => {
+      e.preventDefault();
+      const to = m.querySelector("#gName").value.trim(); if (!to) { m.querySelector("#gName").focus(); return; }
+      const before = new Map(); for (const x of sel) for (const { id } of x.l) { const a = album(id); if (a && a.genre !== to) { before.set(id, a.genre); a.genre = to; } }
+      close(); ui.genres.clear(); if (!before.size) { refresh(); return; }
+      save(); refresh();
+      toast(`${before.size} ${before.size === 1 ? "plate" : "plater"} har fått sjangeren «${to}»`, () => { if (!canEdit()) return; before.forEach((g, id) => { const a = album(id); if (a && a.genre === to) a.genre = g; }); save(); refresh(); toast("Angret"); });
+    };
+  });
+}
+
+/* ---------- installer som app ---------- */
+let installEvt = null;
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; if (location.hash === "#/mer") bgRefresh(); });
+addEventListener("appinstalled", () => { installEvt = null; toast("📲 Vinyl Vault er installert"); if (location.hash === "#/mer") bgRefresh(); });
+async function installApp(){ const e = installEvt; if (!e) return; installEvt = null; e.prompt(); try{ await e.userChoice; }catch(err){} bgRefresh(); }
+
 /* =====================================================================
    FELLES KLIKK
    ===================================================================== */
-const EDIT_ACTS = new Set(["coverAlbum", "fetchLenAll", "newFolderAlbum", "newFolder", "editFolder", "delFolder", "moveAlbum", "fetchInfo", "fetchInfoAll", "fetchAlbums", "newArtist", "editArtist", "newAlbum", "editAlbum", "delAlbum", "delArtist", "backup", "restore", "loadDemo", "wipe"]);
+const EDIT_ACTS = new Set(["genreMerge", "coverAlbum", "fetchLenAll", "newFolderAlbum", "newFolder", "editFolder", "delFolder", "moveAlbum", "fetchInfo", "fetchInfoAll", "fetchAlbums", "newArtist", "editArtist", "newAlbum", "editAlbum", "delAlbum", "delArtist", "backup", "restore", "loadDemo", "wipe"]);
 document.addEventListener("click", async e => {
   if (!canEdit() && e.target.closest("[data-toggle],[data-flagrow],[data-set],[data-flag]")) return;
   const tg = e.target.closest("[data-toggle]");
@@ -2981,6 +3196,8 @@ document.addEventListener("click", async e => {
   if (act === "editFolder") folderForm(id);
   if (act === "moveAlbum") moveDialog(id);
   if (act === "coverAlbum") coverFlow(id);
+  if (act === "genreMerge") genreMergeForm();
+  if (act === "install") installApp();
   if (act === "fetchInfo") fetchInfoFlow(id);
   if (act === "fetchInfoAll") fetchInfoAllFlow(id);
   if (act === "fetchLenAll") fetchLenAllFlow(id === "eier");
@@ -3103,11 +3320,16 @@ function openInfo(){
     <p>Album, cover og tracklister hentes fra MusicBrainz og Cover Art Archive. Coverbildene lagres i repoet og på enheten, så de vises raskt neste gang. Mangler et cover, kan du laste opp et eget bilde med «📷 Eget cover» på albumsiden.</p>
     <p>«📷 Har jeg denne?» (på oversikten og under Mer): skann strekkoden på en plate i butikken. Appen sier om du eier den, om den står på ønskelisten, og kan legge den til. Kamera virker i Chrome på Android; ellers skriver du inn tallene.</p>
     <p>«🧩 Mangler info» under Mer viser hvilke av platene du eier som mangler cover, trackliste, spilletid, sider, pris, dato eller tilstand.</p>
+    <p>«📚 Skann hylla» under Mer legger strekkode og utgave på platene du har. Har platen ingen strekkode, skriver du utgaven inn når du redigerer den.</p>
+    <p>«🏷️ Rydd sjangre» under Mer gir en sjanger nytt navn eller slår sammen flere.</p>
+    <p>Appen kan installeres: velg «📲 Installer appen» under Mer, eller «Legg til på startskjermen» i nettlesermenyen. Etter første besøk åpner den også uten nett, med samlingen slik den var sist.</p>
     <p>Under Mer → Utseende velger du skinn: Mørk, Vinyl, Lys, Neon eller Rainbow. Valget huskes på enheten.</p>
     <h3>Versjoner</h3>
-    <div class="vlog"><b>v1.18.2</b><span>Endringer fra flere enheter slås sammen. Skjemaer spør før de forkastes, og tilbakeknappen lukker dem. Sikrere strekkodesøk og dobbeltvarsel.</span><b>v1.18.1</b><span>«Mangler info» gjelder bare plater du eier, uten MusicBrainz-kobling som punkt.</span><b>v1.18.0</b><span>«Har jeg denne?» med strekkode, varsel om dobbel plate og oversikt over plater som mangler info.</span><b>v1.17.0</b><span>Fem skinn: Mørk, Vinyl, Lys, Neon og Rainbow. Velg under Mer → Utseende.</span><b>v1.16.0</b><span>Eget coverbilde: last opp et bilde fra mobil eller PC med «📷 Eget cover» på albumsiden.</span><b>v1.15.1</b><span>Rettet diagramfeil på oversikten. Samlingen kan nå bli større enn 1 MB.</span><b>v1.15.0</b><span>Wikipedia-lenke til artisten på artistsiden.</span><b>v1.14.0</b><span>Wikipedia-lenken åpner engelsk artikkel, ellers norsk, direkte.</span><b>v1.13.0</b><span>Wikipedia-lenke under tracklisten i stedet for Google-søk.</span><b>v1.12.0</b><span>Navn, versjon og info-knapp øverst til venstre, som i de andre appene.</span><b>v1.11.1</b><span>Rettinger: tekst du skriver forsvinner ikke ved oppdatering, bedre valg av vinylutgave, innholdspolicy.</span><b>v1.11.0</b><span>Ny layout på albumsiden for PC og nettbrett.</span><b>v1.10.0</b><span>Singler fra albumet vises på albumsiden.</span><b>v1.9.0</b><span>«Hent info» oppdaterer tittel, år, sjanger, cover og trackliste.</span><b>v1.8.0</b><span>Mapper: artister med flere plater samles i en stabel.</span><b>v1.7.0</b><span>Artister vises før mappene.</span><b>v1.6.0</b><span>Statistikk bare for artister med minst 2 plater.</span><b>v1.5.0</b><span>Lagrer til GitHub 1 minutt etter siste endring.</span><b>v1.4.0</b><span>Coverbilder lagres i repoet.</span><b>v1.3.0</b><span>Mindre cover i rutenett og lister.</span><b>v1.2.0</b><span>Henter album automatisk fra MusicBrainz for nye artister.</span><b>v1.1.0</b><span>Samlingen ligger i GitHub, lik for alle.</span><b>v1.0.0</b><span>Første versjon.</span></div></div>`);
+    <div class="vlog"><b>v1.19.0</b><span>Kan installeres som app og åpnes uten nett. Skann hylla, innkjøp per år og måned, og rydding av sjangre.</span><b>v1.18.2</b><span>Endringer fra flere enheter slås sammen. Skjemaer spør før de forkastes, og tilbakeknappen lukker dem. Sikrere strekkodesøk og dobbeltvarsel.</span><b>v1.18.1</b><span>«Mangler info» gjelder bare plater du eier, uten MusicBrainz-kobling som punkt.</span><b>v1.18.0</b><span>«Har jeg denne?» med strekkode, varsel om dobbel plate og oversikt over plater som mangler info.</span><b>v1.17.0</b><span>Fem skinn: Mørk, Vinyl, Lys, Neon og Rainbow. Velg under Mer → Utseende.</span><b>v1.16.0</b><span>Eget coverbilde: last opp et bilde fra mobil eller PC med «📷 Eget cover» på albumsiden.</span><b>v1.15.1</b><span>Rettet diagramfeil på oversikten. Samlingen kan nå bli større enn 1 MB.</span><b>v1.15.0</b><span>Wikipedia-lenke til artisten på artistsiden.</span><b>v1.14.0</b><span>Wikipedia-lenken åpner engelsk artikkel, ellers norsk, direkte.</span><b>v1.13.0</b><span>Wikipedia-lenke under tracklisten i stedet for Google-søk.</span><b>v1.12.0</b><span>Navn, versjon og info-knapp øverst til venstre, som i de andre appene.</span><b>v1.11.1</b><span>Rettinger: tekst du skriver forsvinner ikke ved oppdatering, bedre valg av vinylutgave, innholdspolicy.</span><b>v1.11.0</b><span>Ny layout på albumsiden for PC og nettbrett.</span><b>v1.10.0</b><span>Singler fra albumet vises på albumsiden.</span><b>v1.9.0</b><span>«Hent info» oppdaterer tittel, år, sjanger, cover og trackliste.</span><b>v1.8.0</b><span>Mapper: artister med flere plater samles i en stabel.</span><b>v1.7.0</b><span>Artister vises før mappene.</span><b>v1.6.0</b><span>Statistikk bare for artister med minst 2 plater.</span><b>v1.5.0</b><span>Lagrer til GitHub 1 minutt etter siste endring.</span><b>v1.4.0</b><span>Coverbilder lagres i repoet.</span><b>v1.3.0</b><span>Mindre cover i rutenett og lister.</span><b>v1.2.0</b><span>Henter album automatisk fra MusicBrainz for nye artister.</span><b>v1.1.0</b><span>Samlingen ligger i GitHub, lik for alle.</span><b>v1.0.0</b><span>Første versjon.</span></div></div>`);
 }
 document.addEventListener("click", e => {
+  const by = e.target.closest("[data-buy]");
+  if (by) { ui.buy = by.dataset.buy; const y = scrollY; refresh(); scrollTo(0, y); return; }
   const sk = e.target.closest("button[data-skin]");
   if (sk) { applySkin(sk.dataset.skin, true); refresh(); return; } if (e.target.closest && e.target.closest("[data-info]")) openInfo(); });
 $("#brandVer").textContent = "v" + APP_VERSION;
