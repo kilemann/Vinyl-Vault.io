@@ -1,4 +1,4 @@
-/* Vinyl Vault – appen uten nett og bildebuffer (v1.19.0)
+/* Vinyl Vault – appen uten nett og bildebuffer (v1.19.1)
    APP: siden og filene den trenger. Hentes alltid fra nettet først, og fra enheten når nettet er borte eller tregt.
    BILDER: coverbilder huskes etter første visning, så de vises straks neste gang – også uten nett.
    Samlingen huskes av selve appen (localStorage). GitHub, MusicBrainz og Wikidata røres ikke her. */

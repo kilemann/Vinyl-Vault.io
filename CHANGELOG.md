@@ -1,5 +1,8 @@
 # Endringslogg – Vinyl Vault
 
+## 1.19.1 – 2026-12-22
+- Topplinja har god plass også på smale telefoner (360 px): mens lagringsstatus vises, står låseknappen bare som 🔓.
+
 ## 1.19.0 – 2026-12-22
 - **📲 Installerbar app:** manifest og ikoner, så appen kan legges på startskjermen og åpnes i fullskjerm. «Installer appen» vises under Mer når nettleseren tilbyr det. Snarveier til «Har jeg denne?» og ønskelisten.
 - **Uten nett:** etter første besøk åpner appen uten nett, med samlingen slik den var sist, og diagrammer. Siden hentes alltid fra nettet først, så nye versjoner kommer som før. Er nettet tregt, brukes kopien etter 4 sekunder. Endringer gjort uten nett lagres når nettet er tilbake.

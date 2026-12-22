@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
 <style>
-/* Vinyl Vault v1.19.0 – se CHANGELOG.md */
+/* Vinyl Vault v1.19.1 – se CHANGELOG.md */
 :root{
   --bg:#0b0d12; --bg2:#12151d;
   --glass:rgba(255,255,255,.055); --glass2:rgba(255,255,255,.09); --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.18);
@@ -427,7 +427,7 @@ body.ro .status{pointer-events:none}
 .clash span{color:var(--muted)}
 .sync em{display:none;font-style:normal}
 /* smal skjerm: plass til navn, versjon og (i) også når «Lagre nå» vises */
-@media (max-width:520px){#lockTop .savebtn span,#lockTop .sync span{display:none} #lockTop .savebtn,#lockTop .sync em{display:inline} #lockTop .lockbtn,#lockTop .sync{white-space:nowrap}}
+@media (max-width:520px){#lockTop .savebtn span,#lockTop .sync span{display:none} #lockTop .savebtn,#lockTop .sync em{display:inline} #lockTop :is(.sync,.savebtn)~.lockbtn span{display:none} #lockTop{flex:none} .topbar .brand{font-size:1.05rem;gap:8px} #lockTop .lockbtn,#lockTop .sync{white-space:nowrap}}
 /* --- skann hylla og sjangre --- */
 .shst{margin:10px 0;font-size:.9rem}
 .gbar{position:sticky;top:8px;z-index:4;margin-bottom:12px}
@@ -579,11 +579,11 @@ html[data-skin="rainbow"] .glass{backdrop-filter:blur(10px);-webkit-backdrop-fil
 <script>
 "use strict";
 /* =====================================================================
-   Vinyl Vault v1.19.0
+   Vinyl Vault v1.19.1
    Én fil, ingen egen server. Samlingen ligger i collection.json i GitHub-repoet:
    alle kan lese den, men bare den som har en GitHub-nøkkel med skrivetilgang kan endre den.
    ===================================================================== */
-const APP_VERSION = "1.19.0";
+const APP_VERSION = "1.19.1";
 const STORE_KEY = "vinylVault.data.v1";      // v1.0.0: samlingen lå bare her (flyttes til GitHub ved opplåsing)
 const BACKUP_KEY = "vinylVault.backup.v1";
 const CACHE_KEY = "vinylVault.cache.v2";      // siste kjente samling, vises straks ved oppstart
@@ -1155,7 +1155,7 @@ function lockHtml(){
     syncState === "error" ? `<button class="sync err" aria-label="Ikke lagret – prøv igjen" data-act="retrySync" title="${esc(syncMsg)}">⚠️<span> Ikke lagret – prøv igjen</span><em> Feil</em></button>` :
     syncState === "pending" ? '<button class="savebtn" data-act="saveNow" title="Lagres automatisk etter 1 minutt uten endringer" aria-label="Lagre nå">💾<span> Lagre nå</span></button>' :
     syncState === "saving" ? '<span class="sync">Lagrer…</span>' : syncState === "ok" ? '<span class="sync ok">✓<span> Lagret på GitHub</span></span>' : "";
-  return st + `<button class="lockbtn${canEdit() ? " on" : ""}" data-act="lock" aria-label="${canEdit() ? "Redigering er på. Trykk for å låse" : "Lås opp redigering"}">${canEdit() ? "🔓 Redigerer" : "🔒 Lås opp"}</button>`;
+  return st + `<button class="lockbtn${canEdit() ? " on" : ""}" data-act="lock" aria-label="${canEdit() ? "Redigering er på. Trykk for å låse" : "Lås opp redigering"}">${canEdit() ? "🔓<span>Redigerer</span>" : "🔒<span>Lås opp</span>"}</button>`;
 }
 function drawLock(){
   document.body.classList.toggle("ro", !canEdit());
@@ -3325,7 +3325,7 @@ function openInfo(){
     <p>Appen kan installeres: velg «📲 Installer appen» under Mer, eller «Legg til på startskjermen» i nettlesermenyen. Etter første besøk åpner den også uten nett, med samlingen slik den var sist.</p>
     <p>Under Mer → Utseende velger du skinn: Mørk, Vinyl, Lys, Neon eller Rainbow. Valget huskes på enheten.</p>
     <h3>Versjoner</h3>
-    <div class="vlog"><b>v1.19.0</b><span>Kan installeres som app og åpnes uten nett. Skann hylla, innkjøp per år og måned, og rydding av sjangre.</span><b>v1.18.2</b><span>Endringer fra flere enheter slås sammen. Skjemaer spør før de forkastes, og tilbakeknappen lukker dem. Sikrere strekkodesøk og dobbeltvarsel.</span><b>v1.18.1</b><span>«Mangler info» gjelder bare plater du eier, uten MusicBrainz-kobling som punkt.</span><b>v1.18.0</b><span>«Har jeg denne?» med strekkode, varsel om dobbel plate og oversikt over plater som mangler info.</span><b>v1.17.0</b><span>Fem skinn: Mørk, Vinyl, Lys, Neon og Rainbow. Velg under Mer → Utseende.</span><b>v1.16.0</b><span>Eget coverbilde: last opp et bilde fra mobil eller PC med «📷 Eget cover» på albumsiden.</span><b>v1.15.1</b><span>Rettet diagramfeil på oversikten. Samlingen kan nå bli større enn 1 MB.</span><b>v1.15.0</b><span>Wikipedia-lenke til artisten på artistsiden.</span><b>v1.14.0</b><span>Wikipedia-lenken åpner engelsk artikkel, ellers norsk, direkte.</span><b>v1.13.0</b><span>Wikipedia-lenke under tracklisten i stedet for Google-søk.</span><b>v1.12.0</b><span>Navn, versjon og info-knapp øverst til venstre, som i de andre appene.</span><b>v1.11.1</b><span>Rettinger: tekst du skriver forsvinner ikke ved oppdatering, bedre valg av vinylutgave, innholdspolicy.</span><b>v1.11.0</b><span>Ny layout på albumsiden for PC og nettbrett.</span><b>v1.10.0</b><span>Singler fra albumet vises på albumsiden.</span><b>v1.9.0</b><span>«Hent info» oppdaterer tittel, år, sjanger, cover og trackliste.</span><b>v1.8.0</b><span>Mapper: artister med flere plater samles i en stabel.</span><b>v1.7.0</b><span>Artister vises før mappene.</span><b>v1.6.0</b><span>Statistikk bare for artister med minst 2 plater.</span><b>v1.5.0</b><span>Lagrer til GitHub 1 minutt etter siste endring.</span><b>v1.4.0</b><span>Coverbilder lagres i repoet.</span><b>v1.3.0</b><span>Mindre cover i rutenett og lister.</span><b>v1.2.0</b><span>Henter album automatisk fra MusicBrainz for nye artister.</span><b>v1.1.0</b><span>Samlingen ligger i GitHub, lik for alle.</span><b>v1.0.0</b><span>Første versjon.</span></div></div>`);
+    <div class="vlog"><b>v1.19.1</b><span>Bedre plass i topplinja på smale telefoner.</span><b>v1.19.0</b><span>Kan installeres som app og åpnes uten nett. Skann hylla, innkjøp per år og måned, og rydding av sjangre.</span><b>v1.18.2</b><span>Endringer fra flere enheter slås sammen. Skjemaer spør før de forkastes, og tilbakeknappen lukker dem. Sikrere strekkodesøk og dobbeltvarsel.</span><b>v1.18.1</b><span>«Mangler info» gjelder bare plater du eier, uten MusicBrainz-kobling som punkt.</span><b>v1.18.0</b><span>«Har jeg denne?» med strekkode, varsel om dobbel plate og oversikt over plater som mangler info.</span><b>v1.17.0</b><span>Fem skinn: Mørk, Vinyl, Lys, Neon og Rainbow. Velg under Mer → Utseende.</span><b>v1.16.0</b><span>Eget coverbilde: last opp et bilde fra mobil eller PC med «📷 Eget cover» på albumsiden.</span><b>v1.15.1</b><span>Rettet diagramfeil på oversikten. Samlingen kan nå bli større enn 1 MB.</span><b>v1.15.0</b><span>Wikipedia-lenke til artisten på artistsiden.</span><b>v1.14.0</b><span>Wikipedia-lenken åpner engelsk artikkel, ellers norsk, direkte.</span><b>v1.13.0</b><span>Wikipedia-lenke under tracklisten i stedet for Google-søk.</span><b>v1.12.0</b><span>Navn, versjon og info-knapp øverst til venstre, som i de andre appene.</span><b>v1.11.1</b><span>Rettinger: tekst du skriver forsvinner ikke ved oppdatering, bedre valg av vinylutgave, innholdspolicy.</span><b>v1.11.0</b><span>Ny layout på albumsiden for PC og nettbrett.</span><b>v1.10.0</b><span>Singler fra albumet vises på albumsiden.</span><b>v1.9.0</b><span>«Hent info» oppdaterer tittel, år, sjanger, cover og trackliste.</span><b>v1.8.0</b><span>Mapper: artister med flere plater samles i en stabel.</span><b>v1.7.0</b><span>Artister vises før mappene.</span><b>v1.6.0</b><span>Statistikk bare for artister med minst 2 plater.</span><b>v1.5.0</b><span>Lagrer til GitHub 1 minutt etter siste endring.</span><b>v1.4.0</b><span>Coverbilder lagres i repoet.</span><b>v1.3.0</b><span>Mindre cover i rutenett og lister.</span><b>v1.2.0</b><span>Henter album automatisk fra MusicBrainz for nye artister.</span><b>v1.1.0</b><span>Samlingen ligger i GitHub, lik for alle.</span><b>v1.0.0</b><span>Første versjon.</span></div></div>`);
 }
 document.addEventListener("click", e => {
   const by = e.target.closest("[data-buy]");

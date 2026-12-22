@@ -368,11 +368,12 @@ with sync_playwright() as p:
     pg.evaluate("window.__cfg=[]"); go(pg, "#/", 700); n = pg.evaluate("__cfg.length"); pg.evaluate("window.__cfg=[]"); pg.click("[data-buy=mnd]"); pg.wait_for_timeout(400)
     check(n == 6 and pg.evaluate("__cfg[1].data.labels.length") == 12, "bytte til måned tegner 12 søyler", n); pg.click("[data-buy=ar]")
 
-    pg.set_viewport_size({"width": 390, "height": 844})
-    for st in ["pending", "saving", "ok", "error"]:
-        pg.evaluate(f"setSync('{st}')"); pg.wait_for_timeout(60)
-        r = pg.evaluate("(()=>{const i=[...document.querySelectorAll('[data-info]')].find(x=>x.offsetWidth).getBoundingClientRect(), l=[...document.querySelector('#lockTop').children].map(x=>x.getBoundingClientRect()).filter(x=>x.width); return [Math.round(i.right), Math.round(Math.min(...l.map(x=>x.left)))]})()")
-        check(r[0] <= r[1], f"(i)-knappen er ikke dekket på mobil ({st})", r)
+    for wpx in (360, 390):
+      pg.set_viewport_size({"width": wpx, "height": 844})
+      for st in ["pending", "saving", "ok", "error", ""]:
+          pg.evaluate(f"setSync('{st}')"); pg.wait_for_timeout(60)
+          r = pg.evaluate("(()=>{const i=[...document.querySelectorAll('[data-info]')].find(x=>x.offsetWidth).getBoundingClientRect(), l=[...document.querySelector('#lockTop').children].map(x=>x.getBoundingClientRect()).filter(x=>x.width); return [Math.round(i.right), Math.round(Math.min(...l.map(x=>x.left)))]})()")
+          check(r[0] + 4 <= r[1], f"(i)-knappen er ikke dekket på {wpx} px ({st or 'uten status'})", r)
     pg.set_viewport_size({"width": 1366, "height": 900})
 
     print("\nSjangre")
